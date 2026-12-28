@@ -1,0 +1,221 @@
+/* Shared by the portfolio, project dialogs and individual case studies. */
+@font-face {
+  font-family: "MDK Inter";
+  src: url("./_next/static/media/5678e9b0dc22dee2-s.p.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+:root {
+  color-scheme: light;
+  --font: "MDK Inter", Inter, system-ui, sans-serif;
+  --paper: #fbfbf9;
+  --surface: #fff;
+  --ink: #171816;
+  --muted: #60615f;
+  --edge: #dcded9;
+  --hover: #eeefea;
+  --orange: #f15a28;
+  --accent-text: #ad380f;
+  --soft: #fff0e9;
+  --contour: #c6c8c2;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #161715;
+  --surface: #20211f;
+  --ink: #f6f6f1;
+  --muted: #b9bab5;
+  --edge: #393b36;
+  --hover: #292b26;
+  --orange: #ff7546;
+  --accent-text: #ff946e;
+  --soft: #3c261f;
+  --contour: #454842;
+}
+:where(html[data-mdk]) {background:var(--paper);scroll-padding-top:12px;accent-color:var(--orange)}
+:where(html[data-mdk] body) {margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 var(--font);letter-spacing:-.014em;overflow-wrap:anywhere}
+html[data-mdk] *, html[data-mdk] *::before, html[data-mdk] *::after {box-sizing:border-box}
+html[data-mdk] ::selection {background:var(--soft);color:var(--ink)}
+html[data-mdk] :focus-visible {outline:2px solid var(--orange);outline-offset:3px}
+:where(html[data-mdk]) :where(button,input,select) {font-family:var(--font)}
+html[data-mdk] button,html[data-mdk] summary {cursor:pointer}
+html[data-mdk] a {text-underline-offset:4px}
+html[data-mdk] {scrollbar-color:var(--contour) var(--paper);scrollbar-width:thin}
+html[data-mdk-frame] body {overscroll-behavior:contain}
+html[data-mdk-frame] {overscroll-behavior:contain}
+html[data-mdk] .mdk-cta,html[data-mdk] .mdk-text {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  max-width:100%;min-height:44px;font:560 14px/1.35 var(--font);
+  letter-spacing:-.015em;color:var(--ink);text-decoration:none
+}
+html[data-mdk] .mdk-cta {
+  border-radius:999px;background:var(--ink);color:var(--paper);padding:13px 19px;text-align:center
+}
+html[data-mdk] .mdk-cta:hover {background:color-mix(in srgb,var(--ink) 85%,var(--paper))}
+html[data-mdk] .mdk-text {font-size:15px}
+html[data-mdk] .mdk-text:hover {text-decoration:underline;text-decoration-color:var(--orange)}
+.mdk-cta svg,.mdk-text svg {flex-shrink:0}
+.mdk-text svg {color:var(--orange)}
+.mdk-actions {display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;margin-top:20px}
+.mdk-note {margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+@media (max-width:560px) {
+  .mdk-actions {align-items:flex-start;flex-direction:column;gap:5px}
+  .mdk-note {margin-top:5px}
+}
+/* An identical shell for Next's in-page dialogs and embedded summaries. */
+.detail-dialog[data-slot=dialog-content] {
+  width:min(680px, calc(100vw - 32px))!important;
+  max-width:min(680px, calc(100vw - 32px))!important;
+  max-height:calc(100dvh - 32px);
+  color:var(--ink);background:var(--paper);border-radius:20px;
+}
+.detail-dialog[data-slot] iframe {display:block;border:none;background:var(--paper)}
+.detail-dialog[data-slot]:has(iframe) {height:var(--mdk-frame-height,min(86dvh,720px))!important}
+.detail-dialog[data-slot] .detail-art, .mdk-overview .mdk-cover {
+  display:block;width:100%;height:174px;object-fit:cover;object-position:center;background:var(--hover)
+}
+.detail-dialog[data-slot] .detail-copy,.mdk-overview .mdk-copy {padding:30px 36px 32px}
+.detail-dialog[data-slot] .detail-kicker,.mdk-overview .mdk-kicker {
+  font:620 11px/1.55 var(--font);color:var(--muted);
+  display:block;margin:0 0 10px;letter-spacing:.115em;text-transform:uppercase
+}
+.detail-dialog[data-slot] [data-slot=dialog-title]:not(.sr-only),.mdk-overview h1 {
+  margin:0 0 12px;color:var(--ink);font:605 34px/1.13 var(--font);letter-spacing:-.045em;
+}
+.detail-dialog[data-slot] [data-slot=dialog-title]:not(.sr-only)::after,.mdk-overview h1::after {content:".";color:var(--orange)}
+.detail-dialog[data-slot] .detail-copy h3,.mdk-overview h2 {
+  margin:18px 0 4px;color:var(--ink);font:620 17px/1.4 var(--font);letter-spacing:-.025em
+}
+.mdk-overview .mdk-copy p:not(.mdk-note){color:var(--muted);line-height:1.58;margin:0}
+.mdk-overview details {border-bottom:1px solid var(--edge)}
+.mdk-overview summary {
+  display:flex;gap:8px;align-items:center;justify-content:space-between;
+  padding:13px 0;list-style:none;font-size:15px;line-height:1.4;font-weight:570;letter-spacing:-.018em
+}
+.mdk-overview summary::-webkit-details-marker {display:none}
+.mdk-overview summary::after {content:"+";font:22px/1 monospace;color:var(--orange)}
+.mdk-overview details[open] summary::after {content:"−"}
+.mdk-overview summary small {display:block;font:590 11px/1.5 var(--font);letter-spacing:.075em;color:var(--muted);margin:0 0 3px}
+.mdk-overview .mdk-copy details p:not(.mdk-note){padding-bottom:15px;font-size:15px}
+.mdk-overview .mdk-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--edge);margin-top:18px;padding:14px 0}
+.mdk-overview .mdk-metrics span{padding:0 12px;border-left:1px solid var(--edge);color:var(--muted);font-size:13px;line-height:1.35}
+.mdk-overview .mdk-metrics span:first-child{padding-left:0;border-left:0}
+.mdk-overview .mdk-metrics span:last-child{padding-right:0}
+.mdk-overview .mdk-metrics b {display:block;color:var(--ink);font:620 28px/1.14 var(--font);letter-spacing:-.05em;margin-bottom:3px}
+html:not([data-mdk-frame]) .mdk-overview{max-width:680px;margin:32px auto 0}
+html:not([data-mdk-frame]) .mdk-cover {border-radius:16px}
+html:not([data-mdk-frame]) .mdk-copy {padding-inline:0}
+@media(max-width:740px){
+ .detail-dialog[data-slot] .detail-copy {padding:23px}
+ .detail-dialog[data-slot] [data-slot=dialog-title]:not(.sr-only) {font-size:clamp(25px,6.6vw,32px)}
+ .detail-dialog[data-slot] .detail-copy h3 {font-size:16px}
+ .detail-dialog[data-slot] .detail-art {height:clamp(115px,calc(26vw - 8.32px),174px)}
+}
+@media(max-width:679px){
+ .mdk-overview .mdk-copy {padding:23px;font-size:15px}
+ .mdk-overview h1 {font-size:clamp(25px,calc(6.6vw + 2.112px),32px)}
+ .mdk-overview h2 {font-size:16px}
+ .mdk-overview .mdk-cover {height:clamp(115px,26vw,174px)}
+ .mdk-overview .mdk-metrics span {font-size:12px;padding:0 8px}
+ .mdk-overview .mdk-metrics b {font-size:24px}
+}
+@media(max-width:780px){
+ html:not([data-mdk-frame]) .mdk-overview {margin:22px auto 0;width:88%}
+}
+@media(max-width:350px){
+ .mdk-overview .mdk-copy{padding:20px}
+ .mdk-overview .mdk-metrics span{padding:0 6px}
+ html[data-mdk] .mdk-cta {padding-inline:14px}
+}
+
+/* Full case studies */
+#study {display:none}
+#study:target {display:block}
+#study:target~article {display:none}
+.mdk-reading {width:min(88%,800px);margin:32px auto 72px}
+.mdk-reading a {color:var(--ink);text-decoration-color:var(--orange);font-weight:550}
+.mdk-reading a:hover {color:var(--accent-text)}
+.mdk-reading small,.mdk-journey aside {display:block;font:610 11px/1.6 var(--font);letter-spacing:.11em;color:var(--muted)}
+.mdk-reading h1,.mdk-reading h2,.mdk-reading h3 {line-height:1.13;letter-spacing:-.04em;margin:12px 0}
+.mdk-reading h1 {font-size:clamp(34px,6.1vw,58px);letter-spacing:-.06em;line-height:1.05;margin:14px 0 16px}
+.mdk-reading h1 span,.mdk-journey h1::after {color:var(--orange)}
+.mdk-journey h1::after {content:"."}
+.mdk-reading h2 {font-size:clamp(25px,4vw,36px)}
+.mdk-reading h3 {font-size:clamp(22px,3vw,30px)}
+.mdk-reading p {color:var(--muted);margin:10px 0}
+.mdk-reading header p {font-size:clamp(16px,2vw,19px);max-width:60ch;line-height:1.5;letter-spacing:-.024em}
+.mdk-reading section {border-top:1px solid var(--edge);margin-top:30px;padding-top:26px}
+.mdk-reading details {border-bottom:1px solid var(--edge)}
+.mdk-reading details:not(details+details) {border-top:1px solid var(--edge);margin-top:20px}
+.mdk-reading summary {display:flex;align-items:center;gap:12px;padding:16px 0;font-weight:595;list-style:none;line-height:1.36;letter-spacing:-.025em}
+.mdk-reading summary::-webkit-details-marker {display:none}
+.mdk-reading summary::after {content:"+";margin-left:auto;color:var(--orange);font:22px/1 monospace}
+.mdk-reading details[open] summary::after {content:"−"}
+.mdk-reading details p {margin:0 0 16px}
+.mdk-reading strong {color:var(--ink)}
+.mdk-reading footer {border-left:3px solid var(--orange);padding-left:22px;margin:40px 0 24px}
+.mdk-reading dl {margin:24px 0}
+.mdk-reading dl div {display:grid;grid-template-columns:32% 1fr;border-top:1px solid var(--edge);padding:13px 0;gap:12px}
+.mdk-reading dt {font-weight:620}
+.mdk-reading dd {color:var(--muted);margin:0}
+.mdk-reading figure,.mdk-journey article,.mdk-demo>div {
+  background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:clamp(16px,3vw,24px);margin:24px 0
+}
+.mdk-reading button,.mdk-reading input+label {
+  display:inline-block;cursor:pointer;background:transparent;color:var(--ink);font:550 14px/1.4 var(--font);
+  padding:10px 15px;border:1px solid var(--edge);border-radius:999px;letter-spacing:-.015em
+}
+.mdk-reading button:hover,.mdk-reading input+label:hover {background:var(--hover)}
+.mdk-reading input[type=radio] {position:absolute;width:1px;opacity:0}
+.mdk-reading input:checked+label,.mdk-reading button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mdk-reading input:focus-visible+label {outline:2px solid var(--orange);outline-offset:3px}
+.mdk-reading figure div {display:none;border-left:3px solid var(--orange);padding-left:14px;margin-top:16px}
+#before:checked~.before,#after:checked~.after {display:block}
+#mdk-ai-delivery header {margin-top:32px}
+#mdk-ai-delivery svg {max-width:520px;display:block;margin:20px auto}
+#mdk-ai-delivery output {font-weight:600;color:var(--accent-text)}
+@media(prefers-reduced-motion:no-preference) {
+  #mdk-ai-delivery use {animation:mdk-flow 3s linear infinite}
+  @keyframes mdk-flow {to{stroke-dashoffset:-56}}
+}
+.mdk-journey nav {position:sticky;top:0;background:var(--paper);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;z-index:2;border-bottom:1px solid var(--edge)}
+.mdk-journey main {padding:24px 0}
+.mdk-journey #all {margin-top:8px}
+.mdk-journey summary::before {content:attr(data-n);font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mdk-journey details[open] summary::before {color:var(--accent-text)}
+.mdk-journey article {margin:12px 0 22px;font-size:15px}
+.mdk-journey aside {margin-bottom:6px}
+.mdk-journey pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--accent-text);margin:14px 0 0}
+.mdk-journey footer {color:var(--muted);font-size:13px}
+.mdk-journey section p {margin:20px 0}
+.mdk-demo h2 {font-size:clamp(21px,4vw,26px)}
+.mdk-demo p {margin:0 0 18px}
+@media(max-width:570px) {
+  .mdk-reading {font-size:15px;margin-top:24px}
+  .mdk-reading dl div {grid-template-columns:1fr;gap:2px}
+  .mdk-reading h1 {font-size:clamp(31px,9vw,46px)}
+  .mdk-reading button,.mdk-reading input+label {font-size:13px;padding:10px 12px}
+}
+@media(max-width:360px) {
+  .mdk-reading button,.mdk-reading input+label {font-size:12px;padding-inline:9px}
+}
+
+/* Keep the case study link accessible when expanding the AI overview. */
+html[data-mdk-frame] {scroll-padding:58px 0 64px}
+html[data-mdk-frame] article.mdk-overview .mdk-actions {
+  position:sticky;bottom:0;padding:7px 0 10px;
+  background:var(--paper);border-top:1px solid var(--edge);
+}
+html[data-mdk-frame] article.mdk-overview .mdk-copy {padding-bottom:4px}
+html[data-mdk-frame] article.mdk-overview .mdk-actions::before {
+  content:"";position:absolute;inset:-22px 0 auto;height:21px;pointer-events:none;
+  background:linear-gradient(transparent,var(--paper))
+}
+#study {scroll-margin-top:100px}
+@media(max-height:400px) {
+  html[data-mdk-frame] article.mdk-overview .mdk-actions {position:static}
+}
+@media(max-width:365px) {
+  html[data-mdk=dashboard] .top .row:last-child {gap:4px}
+  html[data-mdk=dashboard] .top button {padding-inline:8px}
+}
