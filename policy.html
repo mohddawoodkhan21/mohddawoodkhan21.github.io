@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enterprise AI Policy Assistant · MDK</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:880px;background:var(--bg);color:var(--ink);font:15px/1.48 Arial,sans-serif;--bg:#fcfcfa;--ink:#131821;--blue:#174ed7;--line:#dde1ea;--pale:#eef3ff;--dim:#525d70}
+body.dark{--bg:#14171c;--ink:#fafafa;--blue:#91baff;--line:#343c49;--pale:#202e47;--dim:#bac5d6}
+header{background:linear-gradient(112deg,#061328,#0c348a);color:white;position:relative;overflow:hidden;padding:18px 5%}svg{position:absolute;right:-5%;top:0;width:48%;height:100%;opacity:.8}h1,small{position:relative}small{font:11px monospace;letter-spacing:1.6px}h1{font-size:clamp(23px,4.2vw,34px);line-height:1.05;letter-spacing:-.05em;margin:8px 0 0}i{color:#ff6939}
+nav{display:flex;flex-wrap:wrap;gap:0 4%;padding:0 5%;border-bottom:1px solid var(--line);background:var(--bg)}
+button,input,select{font:inherit;color:inherit;background:var(--bg);padding:7px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;font-size:14px}button:hover,button[aria-pressed=true]{color:var(--blue);background:var(--pale)}nav button{padding:10px 0;border-radius:0;border:0;border-bottom:2px solid transparent;font-weight:bold}nav button[aria-pressed=true]{background:none;border-color:var(--blue)}
+main{padding:18px 5% 10px}h2{font-size:22px;letter-spacing:-.035em;margin:0 0 7px;line-height:1.18}p{margin:6px 0 13px;color:var(--dim)}b{color:var(--ink)}footer{margin:4px 5%;padding:10px 0 16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.row,form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.primary{background:#154cdb;color:white;border:0;padding:10px 18px;border-radius:24px}.box{background:var(--pale);padding:14px;border-radius:13px;margin:12px 0}summary{cursor:pointer;color:var(--blue);font-weight:bold;padding:7px 0}details{border-bottom:1px solid var(--line)}input{flex:1;min-width:100px;cursor:text}label{display:grid;grid-template-columns:65px 1fr 45px;gap:12px;align-items:center;font-size:13px;margin:8px 0}meter{width:100%;height:16px}meter::-webkit-meter-optimum-value{background:#3065ef}meter::-webkit-meter-bar{background:var(--line);border:0}blockquote{margin:6px 0}#flow button{border-radius:6px}#flow button[aria-pressed=true]{border-color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){path{stroke-dasharray:240 120;animation:wave 12s linear infinite}.box,main>section{animation:appear .32s ease-out}#flow button{animation:appear .35s backwards}@keyframes wave{to{stroke-dashoffset:-720}}@keyframes appear{from{opacity:0;transform:translateY(4px)}}}
+@media(max-width:520px){nav{gap:0 10px;padding:0 4%}nav button{font-size:12px}body{font-size:14px}header{padding-top:27px}small{letter-spacing:.5px}svg{opacity:.42}}
+.tree{text-align:center;padding:12px 0}.fork{display:grid;grid-template-columns:1fr 2fr;gap:6px;margin-top:12px;border-top:1px solid var(--blue)}.fork>div{color:var(--blue);padding-top:6px}.fork p{background:var(--pale);padding:8px 4px;border-radius:8px;margin:5px 0}.fork .fork{grid-template-columns:1fr 1fr}.tree{font-size:14px;overflow-wrap:anywhere}
+
+html{background:#07162e;scroll-padding-top:72px;scrollbar-color:#528ada #0a1c39;scrollbar-width:thin}
+body,body.dark{--bg:#081a35;--pale:#112f55;--line:#294667;--blue:#77dfff;--ink:#f3f8ff;--dim:#b9cde3;background:transparent}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 92% 18%,#185eba66,transparent 55%),radial-gradient(#5694db38 .8px,transparent 1px) 0 0/19px 19px,linear-gradient(125deg,#061328,#0a2141)}
+header{padding:30px 5%;background:linear-gradient(100deg,#06152d 22%,transparent),radial-gradient(ellipse at 74% 60%,#1863ae80,transparent 60%)}
+header svg{right:0;width:52%;opacity:1}header path{animation:none;stroke-dasharray:none}
+header .pulse{stroke-dasharray:3 97;animation:draw 3s linear infinite}
+@keyframes draw{to{stroke-dashoffset:-100}}
+small,section:before{color:var(--blue);font:11px monospace;letter-spacing:1.3px}
+nav{position:sticky;top:0;z-index:3;gap:0 3%;padding:0 56px 0 4%;min-height:58px;background:#06152df7;align-items:center}
+nav:after{content:"";position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#238aff,#72ebff);width:var(--progress,0%)}
+nav button,nav button[aria-pressed=true]{background:none;border:none;color:var(--dim);font-size:clamp(12px,2.1vw,14px)}
+nav button[aria-pressed=true]{color:var(--blue)}
+main{padding:0 4%}section{padding:22px 0;border-bottom:1px solid var(--line)}
+section:before{content:attr(data-label);display:block;margin-bottom:10px}
+button,input{background:#0d2443}.primary{background:#2460e7}.box{border:1px solid #39628b;background:linear-gradient(115deg,#11325a,#0e2545)}
+h2{font-size:clamp(21px,3.8vw,28px)}footer{border:none}
+@media(max-width:510px){nav{gap:0 12px}nav button{padding:6px 0}header{padding:40px 4% 24px}header svg{width:53%;top:12%;height:88%}small{font-size:9px;letter-spacing:.6px}h1{font-size:clamp(19px,5.6vw,24px)}}
+@media(prefers-reduced-motion:reduce){header .pulse{animation:none}}
+@media(max-width:620px){header small{display:block;max-width:45%;line-height:1.55}header svg{top:22%;height:78%}nav{gap:0 10px}nav button{padding:5px 0}}@media(max-width:370px){header svg{width:47%}header small{font-size:8px}}
+</style>
+<body><header><svg aria-hidden="true" viewBox="0 0 300 120" preserveAspectRatio="none"></svg><small>01 / TRATON SE · AI PRODUCT MANAGEMENT</small><h1>Enterprise AI<br>Policy Assistant<i>.</i></h1></header>
+<nav aria-label="Case study"></nav><main></main><footer>Independent simulation · Fictional policies, illustrative architecture and synthetic chart data. No internal documents or live AI connection.</footer>
+<script>
+const $=s=>document.querySelector(s), main=$('main')
+try{document.body.classList.toggle('dark',localStorage.getItem('portfolio-theme')==='dark')}catch{}
+const chip=$('svg')
+chip.setAttribute('viewBox','0 0 320 160')
+chip.setAttribute('preserveAspectRatio','xMidYMid meet')
+chip.innerHTML=`<defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#6ceaff"/><stop offset=".5" stop-color="#1765da"/><stop offset="1" stop-color="#092560"/></linearGradient></defs>`
+for(let side of [-1,1]) for(let i=0;i<11;i++){
+ const y=5+15*i, end=60+4*i
+ const d='M'+(160+side*160)+' '+y+'h'+(-side*(22+Math.abs(i-5)*10))+' L'+(160+side*80)+' '+end+'H160'
+ chip.innerHTML+=`<path d="${d}" fill="none" stroke="#429ee0" opacity=".48"/><path class="pulse" d="${d}" pathLength="100" fill="none" stroke="${i===5?'#ff814f':'#9afaff'}" stroke-width="2" style="animation-delay:-${(i*1.76+side+2)%3}s"/>`
+}
+for(let y of [100,87,74,61])chip.innerHTML+=`<g transform="translate(160 ${y})"><path d="M-65 0L0 32L65 0V6L0 38L-65 6Z" fill="#071f52" stroke="#318bd6"/><path d="M-65 0L0 -32L65 0L0 32Z" fill="url(#glass)" stroke="#82ecff"/><path d="M-49 0L0 -24L49 0L0 24Z" fill="#102f70" stroke="#76dfff"/></g>`
+chip.innerHTML+='<text x="160" y="68" text-anchor="middle" fill="white" font-size="21" font-weight="bold">AI</text>'
+const pages=['Overview','Demo','Architecture','Evaluation','Delivery']
+function buttons(a,f,target,index){target.replaceChildren();a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>f(i);b.style.animationDelay=i*55+'ms';if(index!=null)b.setAttribute('aria-pressed',i===index);target.append(b)})}
+function go(i){
+const el=main.children[i]
+el.focus({preventScroll:true})
+el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function render(i){
+const el=document.createElement('section')
+el.tabIndex=-1
+el.dataset.label='0'+(i+1)+' / '+pages[i].toUpperCase()
+el.setAttribute('aria-label',pages[i])
+main.append(el)
+if(i===0){el.innerHTML='<h2>Which rule applies, and where is it written?</h2><p>Employees needed a reliable way to check company policies in English and German. The assistant answered from policy documents and linked each answer to its source.</p><p><b>My role at TRATON</b> · I wrote user stories, built the evaluation framework and coordinated user testing for the Azure AI Foundry product. I also helped improve answer accuracy by clarifying poorly written policy documents.</p><button class="primary">Try a policy question</button>';$('.primary').onclick=()=>go(1)}
+if(i===1) demo(0)
+if(i===2) pipeline(0)
+if(i===3) evaluation()
+if(i===4) el.innerHTML='<h2>From a user story to rollout</h2>'+[
+['01  /  Discovery','I translated employee feedback into Jira stories. Example story: As a traveller, I want to see the clause behind an answer so I can check the approval rules before booking.'],
+['02  /  Acceptance criteria','Illustrative test: Ask about a nine-hour business-class flight in both languages. Both answers must mention prior approval and link to the same clause. An unsupported question should return no policy claim.'],
+['03  /  Backlog and governance','I worked with developers to prioritise retrieval and citation issues, tracked fixes in Jira and documented AI use cases in OneTrust with reference to the EU AI Act.'],
+['04  /  Release and adoption','I coordinated user acceptance testing, prepared prompt guidance and supported two company-wide workshops. I turned feedback into follow-up tasks.']].map(([t,d],j)=>'<details '+(!j?'open':'')+'><summary>'+t+'</summary><p>'+d+'</p></details>').join('')
+
+}
+const samples=[
+[['Can I fly business class?','Only on flights longer than eight hours, with prior manager approval.','Travel §4.2','Business class requires a flight exceeding eight hours and written manager approval before booking.'],['Darf ich Business Class fliegen?','Nur bei Flügen über acht Stunden mit vorheriger Genehmigung der Führungskraft.','Reisen §4.2','Bei Flügen über acht Stunden ist die Business Class mit schriftlicher Genehmigung der Führungskraft vor der Buchung zulässig.']],
+[['When are expenses due?','Submit receipts within 30 days of returning.','Expenses §2','Employees must submit travel receipts within 30 calendar days after returning.'],['Wann sind Reisekosten fällig?','Reiche Belege innerhalb von 30 Tagen nach der Rückkehr ein.','Reisekosten §2','Reisebelege sind innerhalb von 30 Kalendertagen nach Rückkehr einzureichen.']],
+[['Can I work remotely?','Yes, up to two days per week with team lead approval.','Remote work §3','Team leads may approve up to two remote days per week.'],['Darf ich im Homeoffice arbeiten?','Ja, bis zu zwei Tage pro Woche mit Zustimmung der Teamleitung.','Homeoffice §3','Die Teamleitung kann bis zu zwei Homeoffice-Tage pro Woche genehmigen.']],
+[['What’s the weather?','I can only answer questions covered by these sample policies.'],['Wie ist das Wetter?','Ich kann nur Fragen zu den Beispielrichtlinien beantworten.']]]
+function demo(l,k=0){
+let e=main.children[1];e.lang=l?'de':'en';e.innerHTML='<div class="row"><b style="margin-right:auto">'+(l?'Fiktive Richtlinien':'Fictional policy desk')+'</b><div id="lang"></div></div><div class="row" id="qs"></div><div aria-live="polite" id="answer"></div><form><input required maxlength="200"><button class="primary">'+(l?'Fragen':'Ask')+' ↑</button></form>'
+buttons(['EN','DE'],n=>demo(n,k),$('#lang'),l)
+buttons(samples.map(s=>s[l][0]),n=>answer(n),$('#qs'))
+function answer(n){k=n;let [,a,c,d]=samples[n][l];$('#answer').innerHTML='<div class="box">'+a+(c?'<details><summary>↳ '+c+'</summary><blockquote>'+d+'</blockquote></details>':'')+'</div>';[...$('#qs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===n))}
+let field=$('input');field.placeholder=l?'Flug, Belege oder Homeoffice':'Flights, receipts or remote work';field.setAttribute('aria-label',field.placeholder)
+$('form').onsubmit=ev=>{ev.preventDefault();let n=[/flight|fly|business class|flug|flieg/i,/expense|receipt|beleg|reisekosten/i,/remote|homeoffice|work from home/i].findIndex(r=>r.test(field.value));answer(n<0?3:n)}
+answer(k)}
+function pipeline(n){
+let steps=[['Documents','Start with approved policies. Keep the document version, language and section number with the text.'],['Document cleaning','Clarify ambiguous wording while preserving the approved rule. Keep conditions and exceptions together.'],['Metadata','Add missing labels and correct incomplete ones so related clauses are easier to find.'],['Chunks','Split by clause. Keep the flight duration and approval requirement together so the answer includes both conditions.'],['Embeddings','Represent clauses numerically so related terms can match even when wording differs.'],['Retrieval','Search for passages relevant to the question. A travel query should retrieve the booking clause, not the expense deadline.'],['Context','Supply the most relevant passages and their source identifiers to the model.'],['Answer','Use the supplied evidence to answer in the requested language. Decline when evidence is missing.'],['Citation','Link the answer to the supporting clause so the employee can check it.']]
+main.children[2].innerHTML='<h2>How a question reaches a policy clause</h2><p>Illustrative retrieval-augmented generation (RAG) workflow. Select a step to explore it.</p><div class="row" id="flow"></div><div class="box"><b>'+steps[n][0]+'</b> · '+steps[n][1]+'</div><p>I clarified policy wording and corrected incomplete or missing metadata. My flowcharts linked related policies to regulations, internal procedures and decision points. For each employee question, I mapped which documents the assistant should retrieve.</p><div id="routes"></div><div id="example"></div>'
+$('#example').innerHTML=`<div class="box"><b>Fictional example · Travel policy</b>
+<p>Can I book business class for a nine-hour flight?</p>
+<div id="compare" class="row"></div><div id="clause" aria-live="polite"></div></div>
+<details><summary>Explore the approval flowchart</summary>
+<div class="tree"><b>Flight longer than eight hours?</b>
+<div class="fork"><div>No ↓<p>Outside the rule</p></div><div>Yes ↓<p>Written manager approval before booking?</p>
+<div class="fork"><div>No ↓<p>Request approval</p></div><div>Yes ↓<p>Eligible</p></div></div></div></div></div></details>`
+function compare(j){
+buttons(['Original','Cleaned','Metadata'],compare,$('#compare'),j)
+$('#clause').innerHTML=['“Business class over 8h. Approval as per booking procedure.”<p>Who approves the trip, and when?</p>','“For flights longer than eight hours, obtain written approval from your manager before booking business class.”<p>This version brings the travel rule and the separate approval procedure together.</p>','<b>Topic</b> · Business travel<br><b>Clause</b> · Travel §4.2<br><b>Language</b> · English<br><b>Related procedure</b> · Booking approval'][j]}
+compare(0)
+const paths=[
+['Booking','Can I book business class?','Travel §4.2 + Approval policy §2','Check the flight duration and written sign-off before booking.'],
+['Expenses','When do I submit receipts?','Travel §6 + Expenses §2','Use the return date to calculate the 30-day claim deadline.'],
+['Records','Can I delete receipts after reimbursement?','Fictional records regulation §8 → Retention policy §3 → Expense archiving procedure','Payment alone does not authorise deletion. Check the retention period and any active holds.']]
+$('#routes').innerHTML=`<b>Which documents should the assistant retrieve?</b><p>Fictional example · Choose an employee question.</p><div class="row" id="topics"></div><div class="box" id="route" aria-live="polite"></div>`
+function route(i){
+const [,q,refs,action]=paths[i]
+$('#route').innerHTML='<b>'+q+'</b><p>↓ '+refs+'</p>'+action
+Array.from($('#topics').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+}
+buttons(paths.map(x=>x[0]),route,$('#topics'),0)
+route(0)
+buttons(steps.map(([t],i)=>(i+1)+' · '+t),pipeline,$('#flow'),n)}
+function evaluation(){
+const {names,weights,data}={"names":["Accuracy","Retrieval","Grounding","Citations","Follow-up"],"weights":[35,15,20,15,15],"data":[["A","Flight",70,75,90,80,80],["A","Expenses",80,90,75,70,75],["A","Remote",90,70,95,95,70],["B","Flight",85,95,80,75,80],["B","Expenses",95,75,100,100,75],["B","Remote",70,90,85,90,70],["C","Flight",100,80,70,70,80],["C","Expenses",75,95,90,95,75],["C","Remote",85,75,75,85,70],["D","Flight",80,100,95,100,80],["D","Expenses",90,80,80,90,75],["D","Remote",100,95,100,80,70],["E","Flight",95,85,85,95,80],["E","Expenses",70,100,70,85,75],["E","Remote",80,80,90,75,70],["F","Flight",75,70,75,90,80],["F","Expenses",85,85,95,80,75],["F","Remote",95,100,80,70,70],["G","Flight",90,90,100,85,80],["G","Expenses",100,70,85,75,75],["G","Remote",75,85,70,100,70]]}
+main.children[3].innerHTML=`<h2>How I evaluated policy answers in Excel</h2>
+<p>I combined policy reviews, employee questions and AI-generated prompts with my knowledge of business processes to design 50 scenarios for seven language models.</p>
+<p>I compared previous answers and consulted policy owners to establish what a good response should cover. I scored each criterion as a percentage and combined the scores using weights based on the assessment.</p>
+<details><summary>Worked example · A nine-hour flight</summary><p><b>Question</b> · Can I book business class without approval?</p><p><b>Sample answer</b> · Yes, the flight is longer than eight hours.</p><p><b>Review</b> · The duration is right, but the decision is wrong. First check whether the source clearly states who must approve the booking and whether its metadata links to the approval procedure. Fictional clause 4.2 requires written approval before booking. Check whether the retrieved text included that condition. If it did, investigate how the model used it. Retest both languages after a fix.</p></details>
+<div class="box"><b>Interactive example · Synthetic data</b><br>Three fictional scenarios per model. The weights and scores below are illustrative. Select a metric to compare models.</div>
+<div class="row" id="metrics"></div><div id="chart" aria-live="polite"></div>
+<details><summary>How the weighted score works</summary><p>Multiply each percentage by its weight, add the contributions, then average the three scenario scores. Grounding includes unsupported claims.</p><b>Model A · Flight</b><div id="calc"></div><p>Excel formula for the first response<br><code style="overflow-wrap:anywhere">=SUMPRODUCT(C17:G17,$C$5:$G$5)</code></p></details>`
+const score=r=>weights.reduce((sum,w,k)=>sum+w*r[k+2]/100,0)
+$('#calc').innerHTML=names.map((n,k)=>'<div>'+n+' · '+data[0][k+2]+'% × '+weights[k]+'%</div>').join('')+'<b>Weighted score · '+score(data[0]).toFixed(2)+'%</b>'
+function plot(n){
+buttons(['Weighted',...names],plot,$('#metrics'),n)
+$('#chart').innerHTML=[...'ABCDEFG'].map(m=>{
+let v=data.filter(r=>r[0]===m).reduce((a,r)=>a+(n?r[n+1]:score(r)),0)/3
+return '<label>Model '+m+'<meter min="0" max="100" value="'+v+'"></meter>'+(Math.round(v*10+1e-8)/10).toFixed(1)+'%</label>'}).join('')
+}
+plot(0)}
+buttons(pages,go,$('nav'),0)
+pages.forEach((_,i)=>render(i))
+function sync(){
+ const total=document.documentElement.scrollHeight-innerHeight
+ const current=scrollY>=total-2?4:[...main.children].filter(el=>el.getBoundingClientRect().top<=$('nav').offsetHeight+32).length-1
+ $('nav').style.setProperty('--progress',100*scrollY/Math.max(1,total)+'%')
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===Math.max(0,current)))
+}
+addEventListener('scroll',sync,{passive:true})
+new ResizeObserver(sync).observe(main)
+sync()
+</script>
+<div id="mdk-ai-delivery" style="display:block;position:relative;width:100%;isolation:isolate">
+<template shadowrootmode="open">
+<style>
+:host{color-scheme:dark}*{box-sizing:border-box}main{background:radial-gradient(ellipse at 95% 0%,#173b46,transparent 42%),#0e171c;color:#f6faf8;font:16px/1.6 system-ui;text-align:left;letter-spacing:normal;padding:clamp(24px,6vw,74px) max(6%,calc((100% - 800px)/2));overflow-wrap:anywhere}h2,h3{letter-spacing:-.04em;line-height:1.14;margin:12px 0}h2{font-size:clamp(32px,5vw,54px);max-width:20ch}h3{font-size:clamp(22px,3vw,30px)}small{font:600 11px/1.5 system-ui;letter-spacing:1.6px;color:#83e5cd}p{color:#c6d3d8;margin:10px 0}section{border-top:1px solid #344850;margin-top:30px;padding-top:26px}details{border:1px solid #40545b;background:#16252c;border-radius:12px;margin:10px 0;padding:0 18px}summary{cursor:pointer;padding:14px 0;font-weight:600}summary::marker{color:#ff9467}details p{margin:0 0 18px}strong{color:white}footer{border-left:3px solid #ff9467;padding-left:22px;margin-top:40px}summary:focus-visible{outline:2px solid #83e5cd}
+</style>
+<main><small>TRATON SE　/　PRODUCT DELIVERY</small>
+<h2>What happened when employees tried the assistant?</h2>
+<p>My 50 internal scenarios let me compare seven models under consistent conditions. Employees brought a different test. Would the assistant answer the questions they actually faced at work?</p>
+<section><small>01　/　USER ACCEPTANCE TESTING</small><h3>One assistant, different departments</h3>
+<p>We emailed every department and asked colleagues to try their own policy questions. Testers recorded prompts and responses in Excel, marked answers as correct, partially correct or incorrect, and scored accuracy and language quality as percentages.</p>
+<p>My supervisor and I defined acceptance criteria together. We reviewed the results to see where the assistant met business needs and where another round of testing was necessary.</p></section>
+<section><small>02　/　POST-LAUNCH MONITORING</small><h3>Two ways to report a problem</h3>
+<p>Every week I reviewed the Excel tracker and voluntary submissions through Google Forms. I calculated accuracy percentages from user ratings and averaged the response times people reported.</p>
+<details><summary>What did the two channels tell us?</summary><p><strong>Excel</strong> kept the question, answer and tester’s assessment together so I could revisit a specific exchange.</p><p><strong>Google Forms</strong> let employees flag problems inside the assistant or through a separate link. The ratings reflected the experiences of people who responded. They could not establish accuracy across all users.</p></details></section>
+<section><small>03　/　JIRA &amp; SPRINT DELIVERY</small><h3>Why were some policy answers slow?</h3>
+<p>Feedback revealed delays on questions about particular policies. Follow the issue from the initial report to the retest.</p>
+<details name="issue" open><summary>01　Identify the affected questions</summary><p>I reviewed reported delays alongside the questions and answers. Knowing which policies were affected gave developers specific examples to investigate.</p></details>
+<details name="issue"><summary>02　Recommend a priority</summary><p>I recommended priorities based on business impact, risk and urgency. My supervisor made the final decision. I created and assigned Jira tickets and kept their status up to date.</p></details>
+<details name="issue"><summary>03　Coordinate with developers</summary><p>I tracked progress in Jira and used SharePoint for requirements and documentation. I participated in sprint planning, reviews and retrospectives. When developers reported a fix, I checked it against the original problem.</p></details>
+<details name="issue"><summary>04　Retest the fix and check for regressions</summary><p>I repeated the affected questions and compared performance before and after the change. I also reran questions that had previously worked to check for regressions. The team resolved the policy-specific delays during my placement.</p></details></section>
+<section><small>04　/　ADOPTION</small><h3>Giving employees a chance to try it</h3>
+<p>At internal events, we ran a demo booth with short presentations and games. Colleagues could try the assistant with a policy question of their own. We also shared sample prompts, test results and employee feedback with stakeholders.</p></section>
+<footer><small>OUTCOME</small><h3>The assistant reached more departments.</h3><p>Employees received faster, more accurate answers and reported greater satisfaction. Policy owners handled fewer repeat enquiries. The team continued using the scorecard to compare model performance as the product evolved.</p></footer>
+</main></template></div>
+
+</body></html>

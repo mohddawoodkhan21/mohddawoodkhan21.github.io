@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inside two Power BI projects · Mohammad Dawood Khan</title>
+<style>
+*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:auto;max-width:880px;background:#101719;color:#f8f6ee;font:16px/1.58 system-ui;--accent:#ffca76}body.cdd{--accent:#70dfce}header{padding:30px 6% 14px;background:radial-gradient(ellipse at 98% 0%,#344647,transparent 65%)}small,aside,code{font:12px/1.6 monospace;color:var(--accent);letter-spacing:1px}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-.05em;line-height:1.07;margin:12px 0}p{color:#c4cfd0;margin:8px 0 15px}nav{flex-wrap:wrap;background:#101719f7;position:sticky;top:0;z-index:2;padding:8px 6%;border-bottom:1px solid #364548;display:flex;gap:6px;padding-right:54px}button{font:600 14px system-ui;background:transparent;color:inherit;cursor:pointer;border:1px solid #536165;border-radius:22px;padding:9px 14px}button[aria-pressed=true]{background:var(--accent);color:#102026;border-color:transparent}main,footer{padding:12px 6%}h2{font-size:25px;line-height:1.2;letter-spacing:-.03em}details{border-left:1px solid #405253;padding:0 0 5px 24px;margin-left:12px}summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;align-items:center;font-weight:600;gap:12px;line-height:1.3}summary::-webkit-details-marker{display:none}summary:before{content:attr(data-n);margin-left:-39px;min-width:28px;text-align:center;border-radius:50%;font:12px/28px monospace;background:#263739;color:var(--accent)}details[open] summary:before{background:var(--accent);color:#101719}summary:after{content:"+";margin-left:auto;color:var(--accent)}details[open] summary:after{content:"−"}article{margin:8px 0 20px;background:#1a2629;border-radius:10px;padding:16px;color:#dfebec;font-size:15px}aside{margin-bottom:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);font-size:13px}footer{color:#a7b6b9;font-size:13px}a{color:var(--accent)}@media(max-width:450px){body{font-size:15px}button{font-size:12px;padding:8px}article{padding:12px}}
+section{margin:28px 0;padding:24px 0;border-top:1px solid #536165}section a{color:var(--accent);text-underline-offset:4px}section p{margin:20px 0}</style>
+<header><small>TRATON SE / BUSINESS INTELLIGENCE</small><h1>Risk &amp; compliance reporting</h1><p>Which partners need a review, and which suppliers still have open corrective actions?</p></header>
+<nav><button onclick="show(0)">LkSG · Suppliers</button><button onclick="show(1)">CDD · Partners</button></nav>
+<!-- mdk-freight-style --><style>
+.mdk-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:28px;line-height:1.35;font-size:14px;font-weight:650;letter-spacing:-.01em;background:#191a18;color:#fff;text-decoration:none;text-align:center;transition:background .16s}
+.mdk-cta svg{flex-shrink:0}
+.mdk-cta:hover{background:#383a36}
+.mdk-cta:focus-visible,.mdk-text:focus-visible{outline:3px solid #ff652e;outline-offset:4px}
+.mdk-note{font-size:13px;line-height:1.5}
+
+.mdk-demo{padding:0 6% 18px;margin:12px auto 0}
+.mdk-demo>div{border:1px solid #385051;border-radius:15px;background:#1a2629;padding:clamp(16px,4vw,25px)}
+.mdk-demo h2{margin:8px 0 10px;font-size:clamp(21px,4vw,26px)}
+.mdk-demo p{margin:0 0 18px}
+.mdk-demo .mdk-cta{background:var(--accent);color:#112323}
+.mdk-demo .mdk-cta:hover{background:white}
+.mdk-demo .mdk-cta:focus-visible{outline-color:var(--accent)}
+</style><!-- /mdk-freight-style --><main></main><!-- mdk-freight-case --><div class="mdk-demo"><div>
+<small>INTERACTIVE EXAMPLE / SYNTHETIC DATA</small>
+<h2 id="mdk-demo-q">Which checks need follow-up?</h2>
+<p>Filter 120 logistics partners by service or country. Select a KPI to see the DAX calculation, then open a record to see who needs to act.</p>
+<a class="mdk-cta" id="mdk-demo-link" href="./Dashboard.html" target="_blank" rel="noopener" aria-label="Explore Interactive Dashboard (opens in a new tab)">Explore Interactive Dashboard<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 5h10v10M15 5 5 15"/></svg></a>
+</div></div>
+<script>
+(() => {
+  const updateLink = () => {
+    const active = document.querySelector('nav button[aria-pressed="true"]');
+    if (!active) return;
+    const cdd = active.textContent.includes('CDD');
+    document.getElementById('mdk-demo-link').href = './Dashboard.html' + (cdd ? '#cdd' : '#lksg');
+    document.getElementById('mdk-demo-q').textContent = cdd
+      ? 'Which contracts need a closer look?'
+      : 'Which high-priority suppliers still need an assessment?';
+  };
+  const nav = document.querySelector('nav');
+  if (nav) new MutationObserver(updateLink).observe(nav, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+  updateLink();
+})();
+</script><!-- /mdk-freight-case --><footer>Mohammad Dawood Khan · Portfolio reconstruction. Worked examples use fictional data. No internal data or systems are reproduced.</footer>
+<script>
+const l=[
+['Which suppliers still need an assessment?','Assessment completion rate · Outstanding suppliers','Of 50 suppliers due for assessment this quarter, 40 completed their review by quarter-end. That gives 80% coverage. Start with the 10 outstanding suppliers and prioritise those with known risk indicators. Count each supplier once, even if several interviews took place.'],
+['Which findings need immediate attention?','Critical and non-critical findings · Suppliers affected','Three critical findings across two suppliers call for two supplier follow-ups. Keep all three findings visible so that resolving one issue does not close the others. Review the evidence behind each critical finding first.'],
+['Where are risks concentrated?','Supplier risk level · Risk type · Country','Six of 20 assessed suppliers in one country have a high-risk classification, compared with four of eight in another. The first has more cases, the second a higher share. Check the smaller sample and the underlying risk types before prioritising a review.'],
+['Do several sources describe the same incident?','Distinct findings · Evidence sources','An interview, a news article and a third-party report describe the same safety incident. Check whether the report cites the article. Link all three sources to one finding and flag any conflicting accounts for review.'],
+['Which corrective actions remain open?','Open corrective actions · Closure rate','A supplier has completed its assessment, but only six of eight actions have verified closure. That is a 75% closure rate. Follow up on the remaining two and request evidence before marking them complete.'],
+['When should a supplier be reassessed?','Audit score · Action plan status · Repeat audit','Under the TRATON audit rules described below, a score of 55% triggers an action plan and a repeat audit after implementation. A score of 75% requires a plan but does not by itself trigger that repeat audit rule.'],
+['How much purchasing volume has a positive rating?','Turnover-weighted share of suppliers rated A or B','Eight of ten suppliers have a positive sustainability rating. If they account for €600,000 of €1 million in scope, the weighted share is 60%, even though 80% of suppliers have a positive rating. Review the purchasing exposure behind the remaining 40%.']]
+const c=[
+['Which contracts need a closer look?','Contracts without CDD · Total partners · In-scope and out-of-scope partners','Of 120 partners, 90 fall within scope and 30 fall outside it. Four contracts requiring review have no linked assessment. Three belong to the same partner. That leaves four contracts to check across two partners. Verify the links before escalating a potential compliance gap.'],
+['Are assessments keeping pace with demand?','CDD creation rate · Assessment completion rate','The team opened 12 assessments over four weeks, averaging three per week. Of 20 assessments due this month, 15 were complete by the deadline (75%). Check the five outstanding cases with their owners. New assessments and due assessments can belong to different groups.'],
+['Where are decisions slowing down?','Pending approvals · CDD processing duration','Eight assessments await approval. Completed reviews took a median of six days, but three pending cases have already waited over two weeks. Check those three first. A median based on completed reviews alone hides long waits in the open queue.'],
+['Which assessments need renewal?','CDD renewal rate · Expired assessments','Of 25 assessments due for renewal, 20 were renewed on time (80%). Two were renewed late and three remain expired. Start with the three that still lack current coverage.'],
+['Which cases need specialist review?','Risk-level distribution · Escalated CDDs · Country corruption risk','Of 40 assessments, 24 are low risk, 10 medium and six high. Four of the six high-risk cases were escalated. Check the rationale for the other two against the escalation criteria. Country risk is one input to that review.'],
+['Which screening alerts require follow-up?','ISEA_HITS and watchlist matches · Blocked business partners','Seven alerts relate to three partners. One partner is blocked. Check the underlying matches and the reason for the block separately. An alert alone does not establish misconduct.']]
+function show(i){
+ document.body.classList.toggle('cdd',!!i)
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ document.querySelector('main').innerHTML='<small>'+(i?'02 / BUSINESS PARTNER DUE DILIGENCE':'01 / SUPPLY CHAIN DUE DILIGENCE')+'</small><h2>'+(i?'Where should the compliance team act first?':'The assessment is complete. Is the risk resolved?')+'</h2><p>'+(i?'I redesigned existing CDD reporting. I investigated discrepancies across partner, contract, assessment and screening records and corrected KPI calculations.':'I built a Power BI dashboard for LkSG monitoring. I distinguished critical from non-critical findings and linked supplier assessments to risks and corrective actions.')+'</p><p>'+(i?'These KPI examples reconstruct the business questions using fictional figures and illustrative calculation rules. Internal controls were tracked in a separate report.':'These examples reconstruct decisions under Germany’s Supply Chain Due Diligence Act (LkSG). The figures are fictional. Audit thresholds and purchasing volume are public context, separate from my dashboard work.')+'</p><button id="all">Expand all</button><br><br>'+(i?c:l).map(([title,body,sample,dax],j)=>'<details '+(!j?'open':'')+'><summary data-n="0'+(j+1)+'">'+title+'</summary><p>'+body+'</p><article><aside>ILLUSTRATIVE EXAMPLE</aside>'+sample.replaceAll('\n','<br>')+(dax?'<pre>'+dax+'</pre>':'')+'</article></details>').join('')
+ if(!i) document.querySelector('main').insertAdjacentHTML('beforeend',`<section><small>PUBLIC REPORTS / FY 2024</small><h2>How the companies measure supplier risk</h2>
+<p><a href="https://annualreport.traton.com/2024/assets/downloads/traton-annual-report-2024.pdf#page=282" target="_blank" rel="noopener">TRATON · p. 282 ↗</a><br>Audit scores below 80% require a documented improvement plan. Below 60%, a repeat audit follows implementation. These thresholds apply to the supplier audits described in the report.</p>
+<p><a href="https://www.scania.com/content/dam/group/investor-relations/annual-review/download-full-report/scania-annual-and-sustainability-report-2024.pdf#page=56" target="_blank" rel="noopener">Scania · p. 56 ↗</a><br>Suppliers rated A or B accounted for 90% of in-scope turnover in Scania Europe and 98% in Scania Latin America. The denominator includes unrated suppliers in scope.</p>
+<p><a href="https://annualreport2024.volkswagen-group.com/sustainability-report/social/workers-in-the-value-chain.html" target="_blank" rel="noopener">Volkswagen · Workers in the value chain ↗</a><br>Suppliers with a positive S-Rating accounted for 83% of procurement volume in 2024, up from 79% in 2023. This group figure and the Scania regional figures cover different populations.</p></section>`)
+ const a=document.querySelector('#all'),list=[...document.querySelectorAll('details')]
+ a.onclick=()=>{const open=list.some(x=>!x.open);list.forEach(x=>x.open=open)}
+ list.forEach(x=>x.ontoggle=()=>a.textContent=list.every(x=>x.open)?'Collapse all':'Expand all')
+ scrollTo(0,0)
+}
+show(location.hash==='#lksg'?0:1)
+</script></html>

@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Architecture &amp; Quality · Mohammad Dawood Khan</title>
+<style>
+*{box-sizing:border-box}html{background:#071d21;scroll-padding-top:68px}body{margin:auto;max-width:890px;color:#183636;background:#f5f6ef;font:16px/1.58 system-ui;--sea:#026955}header,nav,footer{background:#0b3033;color:#f8fff8}header{position:relative;overflow:hidden;padding:38px 6% 32px}header svg{position:absolute;width:44%;right:-5%;top:5%;height:90%}header>*:not(svg){position:relative}small{font:600 11px/1.6 monospace;letter-spacing:1.6px;color:var(--sea)}header small,footer small{color:#85ecd0}h1,h2,h3{letter-spacing:-.045em;line-height:1.1;margin:10px 0 16px}h1{font-size:clamp(34px,6.8vw,60px)}h2{font-size:clamp(24px,4vw,36px)}header p{max-width:58%;color:#cae2dd;margin:0}em{color:#ffa35f;font-style:normal}nav{display:flex;position:sticky;top:0;gap:4%;padding:0 6%;z-index:3;border-top:1px solid #335254}a{font-size:14px;color:inherit;text-decoration:none;padding:14px 0;border-bottom:3px solid transparent}a:hover,a.active{color:#86f4d0;border-color:#86f4d0}section,footer{padding:30px 6%;border-bottom:1px solid #c9d6cb}p{margin:8px 0 14px}section p{color:#405655}article{background:white;border:1px solid #cedbd3;border-radius:14px;padding:18px;margin:16px 0}button{font:600 14px system-ui;cursor:pointer;background:transparent;color:var(--sea);border:1px solid #94b5ae;padding:9px 13px;border-radius:20px}button:hover,button[aria-pressed=true]{color:white;background:#096654}div.controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}table{width:100%;border-collapse:collapse;font:14px/1.4 monospace;text-align:left}td,th{padding:10px 6px;border-bottom:1px solid #dfe7df}th{color:#56706b;font-weight:400}mark{background:#ffe0bf;padding:2px}pre{white-space:pre-wrap;background:#102f32;color:#b1f5de;padding:15px;font-size:13px;border-radius:9px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--sea);font-weight:600}footer{font-size:14px}strong{color:#035d50}.diagram{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center;font-size:14px;text-align:center;gap:6px 0}.diagram b{border-radius:8px;background:#ddf0e9;padding:12px 2px}.diagram span{font:12px monospace}.diagram b:last-child{background:#113839;color:white}.diagram b:first-child{grid-row:1/4;grid-column:1}.diagram span{grid-column:2}.diagram b:not(:first-child){grid-column:3}#route{color:#11584c;font-size:15px;font-weight:600}li{margin:10px 0}ul{padding-left:20px}li::marker{color:#008971}
+@media(max-width:550px){body{font-size:15px}header svg{width:50%;right:-13%;top:12%;opacity:.8}header small{font-size:9px;letter-spacing:.6px}nav{gap:12px;padding:0 52px 0 4%;flex-wrap:wrap}a{font-size:12px;padding:12px 0}article{padding:12px}table{font-size:12px}td,th{padding:8px 3px}section{padding:24px 5%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.beam{animation:move 4s infinite linear}@keyframes move{to{stroke-dashoffset:-100}}}
+header svg{right:-8%}@media(max-width:550px){header svg{right:-15%;width:48%}h1{font-size:clamp(24px,7vw,36px)}nav{gap:9px;padding-right:42px}a{font-size:11px}}@media(max-width:390px){header svg{width:39%;right:-10%;top:19%}}
+#schema h3{margin-top:24px;font-size:21px}.key{font-size:13px;color:#49635e}.map{margin:14px auto;max-width:550px;background:radial-gradient(#bddbd2 1px,transparent 1px) 0 0/14px 14px,#f0f7f4;padding:16px 8px;border-radius:12px}.entity{padding:0;display:block;margin:auto;width:min(220px,100%);border-radius:8px;overflow:hidden;background:white;text-align:left;color:#163d34;font-size:13px}.entity b,.entity span{display:flex;justify-content:space-between;padding:4px 9px}.entity b{background:#d7eee6}.entity[aria-pressed=true] b,.entity:hover b{background:#0b3736;color:#fff}.entity u{text-decoration:none;font-family:monospace}.wire{text-align:center;background:linear-gradient(#21866c,#21866c) center/2px 100% no-repeat;padding:6px 0}.wire span{background:#f0f7f4;font:600 12px monospace;color:#026955}.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;padding-top:14px}.branches:before{content:"";position:absolute;left:25%;right:25%;top:0;height:13px;border:2px solid #21866c;border-bottom:0}.branches .entity{margin:0 auto}#reason{background:#e5f4ed;border-left:3px solid #087568;padding:12px;font-size:15px}@media(max-width:480px){.entity span{flex-wrap:wrap;font-size:12px;padding:4px}.entity b{font-size:12px;padding:5px}.entity u{display:block;width:100%}.branches{gap:6px}#models button{padding:7px;font-size:12px}}
+#nf button{padding:8px 11px}#stage h3{margin-top:22px}#stage .sheet{overflow:auto;margin:5px 0 16px}#stage table{white-space:nowrap}#stage th{background:#edf5f0;color:#155047}#stage mark{border-radius:4px}#stage .note{border-left:3px solid #15836b;background:#eff7f3;padding:12px;font-size:15px}#stage small{letter-spacing:.8px}#stage table td{font-size:13px}#stage .sheet:focus{outline:2px solid teal}
+@media(max-width:520px){#stage table{white-space:normal}#stage td,#stage th{padding:6px 2px;font-size:11px}#nf button{font-size:12px;padding:7px 9px}}
+.scopeMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:16px;margin:26px 0}.scopeMetrics div{border-top:1px solid #4aa799;padding:12px 0;font-size:14px}.scopeMetrics strong{display:block;font-size:26px;letter-spacing:-.04em}</style>
+<header><svg viewBox="0 0 300 260" aria-hidden="true"></svg><small>02 / TRATON SE · CDD</small><h1>Data Architecture<br>&amp; Quality<em>.</em></h1><p>From fragmented enterprise data to reliable analytical models.</p></header>
+<nav><a href="#sources">Case</a><a href="#clean">Quality</a><a href="#merge">Links</a><a href="#model">3NF</a><a href="#analytics">Models</a><a href="#test">Checks</a></nav>
+<section id="sources"><small>01 / THE INVESTIGATION</small><h2>Why didn’t the dashboard totals match the raw data?</h2>
+<p>At TRATON, business teams used the compliance due diligence (CDD) report to track assessments of their business partners. The original dashboard had been designed for a smaller partner base. As that base grew, the CDD report owner found discrepancies when comparing dashboard totals with raw data extracts.</p>
+<div class="scopeMetrics"><div><strong>Millions</strong>Records in the dataset</div><div><strong>100,000+</strong>Records affected (estimate)</div><div><strong>6</strong>SAP source tables</div></div>
+<p><strong>My assignment</strong> was to trace where the numbers diverged and redesign the report so teams could track assessment progress accurately and efficiently.</p>
+<p><strong>I rebuilt the comparison in Excel.</strong> I cleaned the raw SAP extracts, used ranking, VLOOKUP and HLOOKUP to check records, and reviewed my formulas and totals with report owners. Comparing the results with Power BI confirmed a substantial gap.</p>
+<p><strong>The biggest discrepancy involved IDs.</strong> I found cases where a change in SAP produced three records with matching business details but different IDs. Counting distinct IDs could still count the same partner several times.</p>
+<p>I traced the existing weekly ETL process across six SAP tables, focusing on transformations in Power Query and relationships in Power BI. I built the initial master mapping table and a separate country lookup. I recommended changes to the upstream extraction and cleaning process.</p>
+<article><small>WEEKLY REFRESH / SIX SAP TABLES</small><h3>Where could the figures diverge?</h3>
+<div id="path" class="controls"></div><strong id="route"></strong><p id="method" aria-live="polite"></p>
+<details><summary>How the team accessed the data</summary><p>The warehouse ran within TRATON using SAP services. I accessed the Power BI report through SharePoint. Report owners presented the sections relevant to each stakeholder group.</p><p>We could also export the SAP tables to Excel. I saw extracts take over 20 minutes to open and individual changes take over an hour. These were observed delays in Excel, separate from the weekly refresh.</p></details></article>
+<article><small>SOURCE MAP / CDD</small><h3>What each table contributes</h3><div id="tables" class="controls"></div><div id="fields" aria-live="polite"></div></article>
+<p><strong>The relationship that mattered.</strong> One business partner could have several CDD assessments. Contracts linked directly to CDD records. A shared partner ID alone could not tell us which assessment belonged to which contract.</p>
+<p>The following walkthrough uses fictional records. It illustrates the modelling decisions without reproducing internal systems or supplier information.</p></section>
+<section id="clean"><small>02 / ROOT-CAUSE ANALYSIS</small><h2>Three IDs. How many partners?</h2>
+<p>Partner, organisation, legal entity and CDD IDs identified different things. Without reliable links between them, the same partner could appear under unrelated companies or brands.</p>
+<article><small>FICTIONAL EXAMPLE / ID RECONCILIATION</small><div id="cleaner" class="controls"></div><div id="rows"></div><p id="why" aria-live="polite"></p></article>
+<h3>How I verified the matches</h3>
+<p>I filtered the records in Power Query, combined fields and used conditional columns to compare process details and dates. When the IDs differed but the other fields matched, I flagged the records for review. The data owner and report owner confirmed the matches.</p>
+<p><strong>I built the master mapping table and included it in the Power BI model.</strong> It gave us a way to connect source IDs to the same partner while keeping individual CDD assessments and contracts traceable.</p>
+<details><summary>My Power Query work</summary><p>I used the Power Query interface to filter and sort rows, add indexes, change data types, split and combine columns, append queries, create conditional columns and remove duplicates. Records with different IDs needed a separate identity check.</p></details>
+<details><summary>What the team approved</summary><p>Most of my cleaning and transformation proposals received approval. Some overlapped with new processes or changes already under way in SAP. My access covered the reporting layer. I reviewed the warehouse process and recommended changes there.</p></details>
+<article id="country-codes"><small>COUNTRY MAPPING / ISO 3166-1</small><h3>One country, two valid codes</h3><p>I created a lookup table to convert two-letter country codes into their three-letter equivalents. This allowed records labelled DE and DEU to appear together under Germany in country-level reporting.</p><table><thead><tr><th>Country</th><th>Alpha-2</th><th>Alpha-3</th></tr></thead><tbody><tr><td>Germany</td><td>DE</td><td>DEU</td></tr><tr><td>India</td><td>IN</td><td>IND</td></tr></tbody></table><p>Country mapping was a separate cleanup step. The larger discrepancy came from partner identifiers.</p></article></section>
+<section id="merge"><small>03 / POWER BI RELATIONSHIPS</small><h2>Why can two contracts produce three rows?</h2>
+<p>The original Power BI model combined records using business partner and CDD IDs. I found cases where the same partner appeared under several IDs in the SAP extracts. I compared combinations of existing fields, including dates, and checked suspected matches with the data and report owners.</p>
+<p>In the redesign I kept the six source tables separate. I built a master mapping table to trace different SAP IDs back to the same business partner. I also used separate mapping tables for selected relationships.</p>
+<p><strong>When was an extra table worth maintaining?</strong> I reviewed the proposed mappings with the data owner and report owners. They approved a separate table only when it served a clear purpose, such as making a relationship easier to trace.</p>
+<p>Contracts show why that distinction matters. A single contract could legitimately appear in several assessments, so removing every repeated contract ID would erase valid links.</p>
+<p><strong>CDD ID was the anchor.</strong> One partner could have several assessments. Each assessment could link to several contracts and results. Each result could have multiple watch IDs.</p>
+<article><small>ILLUSTRATIVE BRIDGE TABLE / FICTIONAL DATA</small><h3>Count contracts or count links?</h3>
+<p>Each row represents one valid assessment–contract pair. Select C02 to see why it appears twice.</p><div class="controls" id="pairs"></div><div id="pairRows" aria-live="polite"></div>
+<p>Each assessment and each contract has a unique record in its own table. Both tables link to the bridge through one-to-many relationships.</p></article>
+<article><small>FICTIONAL EXAMPLE / ASTER · 0017</small><h3>Trace a CDD record</h3>
+<p>Choose an assessment, then select a result to see its watch IDs.</p>
+<div class="controls" id="reviews"></div><div id="contractsByReview"></div>
+<strong>Linked results</strong><div id="results" class="controls"></div>
+<div id="trace" aria-live="polite"></div></article>
+<details open><summary>Why these keys matter</summary><p>CDD ID uniquely identifies an assessment in the example. Several result rows can carry that same CDD ID as a foreign key. Each has its own Result ID, which connects it to watch records. This lets a reviewer trace a hit back to the right assessment even when the partner has several.</p></details>
+<details><summary>How I used joins</summary><p>I used left outer, full outer and inner joins as needed for checks. The reporting model retained separate tables. A left outer join can expose missing matches on one side, a full outer join can reveal gaps on either side, and an inner join returns matched records.</p></details>
+<details><summary>How I kept history accessible</summary><p>I kept CDD History separate, with a single relationship in my working model. Reviewers could check whether a record existed and inspect its earlier details. My responsibility was providing that lookup. Decisions about deleting, archiving or blocking records were outside my role.</p></details></section>
+<section id="model"><small>04 / TRANSACTIONAL DESIGN</small><h2>Does an expired contract mean we can stop reviewing a partner?</h2>
+<p>In this fictional example, Aster has one expired contract and one active contract. If a team closes the partner’s file based on the expired agreement, it could miss a due diligence review.</p>
+<p>I proposed separating repeated data using first and second normal form. My supervisor and the data owner encouraged me to take the design further with third normal form. The aim was to maintain each fact in one place as the data grew.</p>
+<p><strong>Where I stopped splitting tables.</strong> A screening result could have several watch IDs, so I separated those records to keep each alert traceable. I also tried a separate service type table. It added a lookup with little benefit, so I moved service type back into the original table.</p>
+<details><summary>Design review and handover</summary><p>I used Visio, draw.io and PowerPoint to present entity–relationship diagrams to the report owners and data owner. I worked in Power Query and Power BI. The upstream teams handled warehouse and SAP changes. My placement ended before I could measure the long-term impact.</p></details>
+<article><small>NORMALISATION / CONTRACT RECORDS</small><div class="controls" id="nf"></div><div id="stage" aria-live="polite"></div></article>
+<article><small>APPLY THE MODEL / FICTIONAL EXAMPLE</small><h3>Where should the team follow up?</h3>
+<p>Keep the same three partners and four contracts. Change the question to see how the right unit of analysis changes the decision.</p>
+<div id="decision" class="controls"></div><div id="answer" aria-live="polite"></div></article>
+<details><summary>What problems does this prevent?</summary><ul><li><strong>Update.</strong> Rename Aster once in Partner. Both contracts still point to 0017.</li><li><strong>Insertion.</strong> Register a new partner before it signs a contract.</li><li><strong>Deletion.</strong> Removing the last contract leaves the partner record intact.</li></ul></details>
+<p class="key">Further reading · <a style="color:inherit;text-decoration:underline" href="https://www.freecodecamp.org/news/database-normalization-1nf-2nf-3nf-table-examples/" target="_blank" rel="noopener">Normal forms with table examples</a></p>
+<details><summary>See the proposed transactional model</summary><p>Third normal form is a common starting point for transactional databases. It helps keep updates consistent when teams change partner details or add records. This simplified view uses a single ContractID for each agreement.</p><article><div id="operational"></div><p id="opnote" aria-live="polite"></p></article></details>
+</section>
+<section id="analytics"><small>05 / POWER BI MODELLING</small>
+<h2>How should a country filter reach a review?</h2>
+<p>I proposed star and snowflake designs for the CDD report. My design centred on a compact mapping table of identifiers. Wherever the keys allowed it, I proposed one-to-many relationships with filters flowing from the unique side to the related rows.</p>
+<p><strong>What does one row represent?</strong> One assessment can cover two contracts. Counting the links would give two, even though the team completed one review. The fictional models below keep the assessment count separate from the contract links.</p>
+<p>How many times did the team review Aster in Germany in June?</p>
+<p><strong>Start with a star schema.</strong> Each row in the central fact table represents one review. Its foreign keys match unique keys in the partner, date and status dimensions. These direct relationships make the star a good default for Power BI.</p>
+<p><strong>When is a snowflake useful?</strong> If many partners share a country and its regional classification, a separate country table can keep those details in one place. This reduces repetition but adds another relationship to maintain and another step for filters to travel.</p>
+<article><div class="controls" id="models"></div><div id="schema"></div><p id="reason" aria-live="polite"></p></article>
+<p><strong>Check the result.</strong> Both models return Aster’s 18 June review, R02. The date dimension excludes March and July. The country filter never passes through contracts, so Aster’s second contract cannot double the count.</p><p><strong>Design choice.</strong> For a single country label, I would keep it on Partner. For a shared hierarchy such as region, country and partner, I would consider a snowflake if maintaining the mapping centrally justified the added complexity.</p></section>
+<section id="test"><small>06 / RECONCILIATION</small><h2>How close were the revised figures?</h2>
+<p>I tested the cleaning rules, transformations and ID mappings on a local copy of the data. I compared the original report figures and my revised figures against the totals the data owners expected.</p>
+<p><strong>What changed.</strong> In most cases I checked, the revised figures came closer to those totals. I completed this reconciliation before publication. The full redesign was still in progress when my placement ended.</p>
+<p><strong>Try the fictional example.</strong> Select a check to see the expected result.</p>
+<details open><summary>Partner coverage</summary><p>In the three-partner example, all three eligible partners should remain visible when checking their assessments. Partner 0024 remains visible with no matching review.</p></details>
+<details><summary>Time consistency</summary><p>For 0017, the reviews are dated 14 March, 18 June and 3 July. The 30 June snapshot must return the 18 June review. The July record stays in history.</p></details>
+<details><summary>Relationship integrity</summary><p>Adding a second contract must leave the latest review unchanged. For a missing key, I would check for a pattern and verify the source record with the data owner before assigning a match.</p></details>
+<details><summary>Handover for BI and reporting</summary><p>Document the source field, transformation, record definition, cut-off, unresolved exceptions and refresh date. Hand over the partner snapshot alongside the event history so analysts can trace a result back to its source.</p></details>
+</section><footer><small>MOHAMMAD DAWOOD KHAN</small><p>Business partner due diligence · Data preparation, reconciliation and modelling</p></footer>
+<script>
+const el=id=>document.getElementById(id)
+const svg=document.querySelector('svg')
+for(let i=0;i<6;i++){
+let y=25+42*i,d='M18 '+y+' H62 Q88 '+y+' 112 '+(110+i*8)+' L155 '+(110+i*8)+' H290'
+svg.innerHTML+='<path d="'+d+'" stroke="#4aa799" fill="none"/><path class="beam" d="'+d+'" fill="none" stroke="#adffe1" stroke-width="3" pathLength="100" stroke-dasharray="6 94" style="animation-delay:-'+i*.65+'s"/><rect x="4" y="'+(y-8)+'" width="16" height="16" rx="4" fill="#6ed6b6"/>'
+}
+for(let i=0;i<4;i++)svg.innerHTML+='<path transform="translate(178 '+(158-19*i)+')" d="M-65 0L0 -33L65 0V7L0 40L-65 7Z" stroke="#bafce3" fill="#087568"/><path transform="translate(178 '+(158-19*i)+')" d="M-65 0L0 -33L65 0L0 33Z" fill="'+(i===3?'#aaf4d3':'#199881')+'" stroke="#bafce3"/>'
+function group(id,titles,fn,start=0){
+const btn=titles.map((title,i)=>{const b=document.createElement('button');b.textContent=title;el(id).append(b);b.onclick=()=>{btn.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)};return b});btn[start].click()}
+const phases=[
+['Extract','SAP → Raw records','Which partners were in scope for the same reporting week? Check whether the extract and report use the same population.'],
+['Transform','Raw records → TRATON data warehouse','Where could cleaning, identifier mappings or status rules change the count? Compare distinct partner IDs and CDD references before and after each step.'],
+['Load','Warehouse → Power BI','Does the report count partners, assessments or contracts? Reconcile each total at the same level with the corresponding extract.']]
+group('path',phases.map(x=>x[0]),i=>{el('route').textContent=phases[i][1];el('method').textContent=phases[i][2]})
+const sources=[
+['Scope Check','Who falls within monitoring scope?','Partner ID, business type, country, scope status, integrity concerns and service type.'],
+['Business Partner Analysis','Which partner record are we looking at?','Partner ID, business type, city, country and blocked or deleted flags.'],
+['CDD','Where is the assessment in its workflow?','References, risk level, escalation, workflow, renewal and approval or rejection details.'],
+['CDD History','Is this record historical?','Archived and deleted assessments. Check how historical records affect current totals.'],
+['Contract Analysis','Which agreement relates to the CDD record?','Contract and reference IDs, approver, originator, approval decision, business status, entity and organisation key.'],
+['ESIA Hits','Which screening alerts need review?','Monitoring status, risk level and flagged activity. A screening hit alone does not establish wrongdoing.']]
+group('tables',sources.map(x=>x[0]),i=>{el('fields').innerHTML='<strong>'+sources[i][1]+'</strong><p>'+sources[i][2]+'</p>'})
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+group('cleaner',['Source IDs','Compare fields','Owner confirmation'],i=>{
+const ids=['A101','B208','C316']
+const rows=ids.map(id=>i===0?[id,'Aster','DE']:i===1?[id,'Renewal','18 Jun','Review']:[id,'0017','Confirmed'])
+el('rows').innerHTML=table([['Source ID','Name','Country'],['ID','Process','Date','Flag'],['Source ID','Master ID','Decision']][i],rows)
+el('why').innerHTML=['<strong>3 distinct IDs.</strong> Removing exact duplicates keeps every row. Do these IDs represent three partners?','<strong>3 possible matches.</strong> The same process and date help identify records worth checking. They cannot establish identity on their own.','<strong>1 verified partner.</strong> In this example, both owners confirm the match. Count 0017 once for partner coverage and preserve all three IDs for reconciliation.'][i]})
+const reviews=[
+ ['R01 · 14 Mar',['C02'],[['S01',['W01']]]],
+ ['R02 · 18 Jun',['C01','C02'],[['S02',['W02','W03']],['S03',['W04']]]],
+ ['R03 · 03 Jul',[],[]]]
+const pairs=reviews.flatMap(([label,ids])=>ids.map(id=>[label.split(' ')[0],id]))
+group('pairs',['All contracts','C01','C02'],i=>{
+ const rows=pairs.filter(r=>!i||r[1]==='C0'+i)
+ const n=new Set(rows.map(r=>r[1])).size
+ el('pairRows').innerHTML=table(['CDD ID','Contract ID'],rows)+'<p><strong>'+n+' contract'+(n===1?'':'s')+' · '+rows.length+' link'+(rows.length===1?'':'s')+'</strong></p>'
+})
+group('reviews',reviews.map(x=>x[0]),i=>{
+ const [key,contracts,results]=reviews[i]
+ el('contractsByReview').innerHTML='<p><strong>Contracts</strong> · '+(contracts.join(', ')||'No links in this example')+'</p>'
+ el('results').replaceChildren()
+ el('trace').textContent='No linked results in this example. Check the source before drawing a conclusion.'
+ if(!results.length)return
+ group('results',results.map(x=>x[0]),j=>{
+ const [result,watches]=results[j]
+ el('trace').innerHTML='<p>Partner 0017 → '+key.split(' ')[0]+' → '+result+'</p><strong>Watch IDs · '+watches.join(', ')+'</strong><p>'+watches.length+' watch record'+(watches.length===1?'':'s')+' for one result. The assessment count stays at one.</p>'
+ })
+},1)
+group('nf',['Raw','1NF','2NF','3NF'],i=>{
+const t=(title,headers,rows)=>'<small>'+title+'</small><div class="sheet" tabindex="0">'+table(headers,rows)+'</div>'
+const a='<mark>Aster</mark>',g='<mark>Germany</mark>'
+const partners=[['0017',a,'DE',g],['0024','Birch','FR','France'],['0031','Elm','DE',g]]
+const contracts=[['0017','01','Active'],['0017','02','Expired'],['0024','01','Active'],['0031','01','Active']]
+const joined=contracts.map(([id,no,status])=>[id,no,...partners.find(p=>p[0]===id).slice(1),status])
+const title=['Find the repeating group','Give each contract a row','Separate partner details','Store each country name once'][i]
+const intro=[
+ 'The source puts several agreements in one field. A simple filter for active contracts could also bring back Aster’s expired agreement.',
+ 'Each cell holds one value. Contract numbers restart for each partner, so the pair (ID, No.) uniquely identifies an agreement. Aster still appears twice.',
+ 'Status depends on both partner ID and contract number. Name and country depend only on partner ID. Moving those fields to Partner removes this partial dependency.',
+ 'Partner ID determines the country code, which determines the country name. Moving the name to Country removes this transitive dependency.'][i]
+let content=''
+if(i===0)content=t('Source file',['ID','Name','Code','Country','Contracts'],partners.map(([id,name,code,country])=>[id,name,code,country,contracts.filter(c=>c[0]===id).map(c=>c.slice(1).join(' ')).join('<br>')]))
+if(i===1)content=t('Contracts · key = ID + No.',['ID','No.','Name','Code','Country','Status'],joined)
+if(i>=2)content=t('Partner · key = ID',['ID','Name','Code','Country'].slice(0,i===2?4:3),partners.map(p=>p.slice(0,i===2?4:3)))+(i===3?t('Country · key = Code',['Code','Country'],[['DE',g],['FR','France']]):'')+t('Contract · key = ID + No.',['ID','No.','Status'],contracts)
+const takeaway=[
+ 'Can we safely exclude Aster? A search for “Expired” finds the entire row, including its active agreement. We need to check each contract separately.',
+ 'Which agreements are active? Three of four. Aster remains in scope. We can now filter contracts accurately, but updating only one copy of Aster’s name would leave conflicting records.',
+ 'Which partners hold both active and expired contracts? Only Aster. One partner record keeps both agreements connected even after a name change.',
+ 'Where are active partners based? Germany has two and France has one. A shared lookup keeps country labels consistent across partners. Incorrect source codes still need validation.'
+]
+el('stage').innerHTML='<h3>'+title+'</h3><p>'+intro+'</p>'+content+'<div class="note"><strong>Why it matters</strong><br>'+takeaway[i]+'</div>' 
+})
+group('decision',['Contracts','Partners','Review gaps'],i=>{
+const examples=[
+['Which agreement needs a status check?', 'Aster’s contract 02 has expired. Confirm whether it needs renewal. Contract 01 remains active, so keep Aster on the review list.'],
+['How many partners are active in Germany?', 'Aster and Elm each hold an active contract. Counting all German contract rows gives three. Counting distinct partners with an active agreement gives two.'],
+['Which active partner has no review on file?', 'Check the active partners against their linked assessments. Birch (0024) has no matching assessment in this example. Ask the owner to check for missing evidence before concluding that the review never happened.']]
+el('answer').innerHTML='<strong>'+examples[i][0]+'</strong><p>'+examples[i][1]+'</p>'
+})
+const models=[
+['Where does each record belong?','3NF keeps each fact with the record it describes. Aster’s name belongs to the partner. This view shows ownership by partner. A separate link records which contract belongs to which CDD assessment.','Partner','Contract','Assessment','Screening'],
+['Which reviews happened in June?','The fact table records one event per assessment. Dimension tables describe who was reviewed, when it happened and the outcome. Country is stored directly on the partner dimension.','FactReview','DimPartner','DimDate','DimStatus'],
+['What changes when country moves out?','The review table stays the same. The partner dimension now holds a CountryCode. A separate country table supplies the name, so one country record can serve many partners.','FactReview','DimPartner','DimDate','DimStatus','DimCountry']]
+const defs={
+ Partner:['PK PartnerID|0017','Name|Aster','Country|DE'],
+ Contract:['PK ContractID|C01','FK PartnerID|0017'],
+ Assessment:['PK ReviewID|R02','FK PartnerID|0017','Date|18 Jun','Status|Complete'],
+ Screening:['PK CheckID|S01','FK PartnerID|0017'],
+ FactReview:['PK ReviewID|R02','FK PartnerID|0017','FK DateKey|D18','FK StatusID|S2'],
+ DimDate:['PK DateKey|D18','Date|18 Jun'],
+ DimStatus:['PK StatusID|S2','Label|Complete'],
+ DimCountry:['PK CountryCode|DE','Country|Germany']}
+function paint(i){
+ const target=el(i?'schema':'operational'), note=el(i?'reason':'opnote')
+ const [title,desc,center,...other]=models[i]
+ defs.DimPartner=['PK PartnerID|0017','Name|Aster',i===2?'FK CountryCode|DE':'Country|Germany']
+ const node=name=>'<button class="entity" aria-pressed="false" data-name="'+name+'"><b>'+name+'</b>'+defs[name].map(line=>{let [k,v]=line.split('|');return '<span>'+k+'<u>'+v+'</u></span>'}).join('')+'</button>'
+ const wire=txt=>'<div class="wire"><span>'+txt+'</span></div>'
+ target.innerHTML=(i?'<div class="note"><strong>Germany → '+(i===2?'Country → ':'')+'Partner → Review</strong><br>'+ (i===2?'Two relationships':'One relationship')+' · Aster in June · 1 review (R02)</div><br>':'')+'<h3>'+title+'</h3><p>'+desc+'</p><div class="key">PK = unique row identifier · FK = reference to another table · N = many</div><div class="map">'+(i===2?node(other[3])+wire('1 : N'):'')+node(other[0])+wire(i?'1 : N':'N : 1')+node(center)+wire(i?'N : 1':'1 : N')+'<div class="branches">'+node(other[1])+node(other[2])+'</div></div><div class="key">Select any table to trace its relationship. Each box shows one sample row.</div>'
+ const notes={
+ Partner:'0017 identifies Aster once. Its two contracts and three assessments reference that same ID. Changing the name requires one update.',
+ Contract:'C01 and C02 both refer to 0017. Keep both contracts. In this example, the contract–assessment links are C01 → R02 and C02 → R01 and R02.',
+ Assessment:'R02 is the 18 June review for partner 0017. March and July have separate review IDs. None of those reviews needs to be copied for each contract.',
+ Screening:'S01 is a separate screening check. Joining it directly to every assessment on PartnerID could pair unrelated events.',
+ FactReview:'R02 combines 0017, D18 and S2. Follow those keys to read the event as “Aster completed a review on 18 June.” Count one row for that review.',
+ DimPartner:i===2?'0017 points to DE. Follow DE to DimCountry to find Germany.':'0017 supplies both Aster and Germany. Filtering Germany reaches the reviews in one relationship.',
+ DimCountry:'Filter Germany here. DE selects matching partners, including 0017. Those partner IDs then filter FactReview. This adds one relationship compared with the star.',
+ DimDate:'D18 identifies 18 June. Choosing June keeps R02 and excludes the March and July reviews.',
+ DimStatus:'S2 means Complete. Many events can share that outcome. A completed review does not imply a clear screening result.'}
+ const nodes=[...target.querySelectorAll('button')]
+ nodes.forEach(b=>b.onclick=()=>{nodes.forEach(x=>x.setAttribute('aria-pressed',x===b));note.textContent=notes[b.dataset.name]})
+ nodes.find(b=>b.dataset.name===(i===2?'DimCountry':center)).click()
+}
+paint(0)
+group('models',['Star schema','Snowflake schema'],i=>paint(i+1))
+function sync(){let links=[...document.querySelectorAll('nav a')],n=links.filter(a=>el(a.hash.slice(1)).getBoundingClientRect().top<95).length-1;if(scrollY+innerHeight>=document.body.scrollHeight-2)n=links.length-1;links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,n)))}
+addEventListener('scroll',sync);sync()
+</script></html>

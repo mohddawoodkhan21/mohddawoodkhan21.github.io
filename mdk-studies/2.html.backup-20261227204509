@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Selected work · Mohammad Dawood Khan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #181917;
+      background: #fafaf8;
+      font: 16px/1.55 system-ui;
+    }
+
+    main {
+      max-width: 660px;
+      margin: auto;
+      padding: clamp(20px, 5vw, 40px);
+    }
+
+    small {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #686963;
+    }
+
+    h1 {
+      font-size: clamp(29px, 6vw, 42px);
+      line-height: 1.06;
+      letter-spacing: -0.05em;
+      margin: 14px 0;
+    }
+
+    h1::after {
+      content: ".";
+      color: #ff5424;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 20px 0 0;
+    }
+
+    p {
+      color: #50514e;
+      margin: 5px 0 0;
+    }
+
+    /* Case study link */
+    .case-study-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #ff5424;
+      text-underline-offset: 6px;
+    }
+
+    .case-study-link:hover {
+      color: #ff5424;
+    }
+
+    /* Buttons */
+    button {
+      font: 600 14px system-ui;
+      cursor: pointer;
+      background: #171816;
+      color: white;
+      border: 0;
+      border-radius: 28px;
+      padding: 13px 20px;
+      margin-top: 24px;
+    }
+
+    button:hover {
+      background: #393a37;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #fa6125;
+      outline-offset: 4px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav button {
+      background: #e8e9e4;
+      color: #252623;
+      margin: 12px 0;
+      padding: 9px 14px;
+    }
+
+    nav button:hover,
+    nav button[aria-pressed="true"] {
+      background: #171816;
+      color: white;
+    }
+
+    /* Embedded content */
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    #back {
+      margin: 5px 12px;
+      padding: 9px 16px;
+    }
+
+    #deep {
+      height: calc(100dvh - 48px);
+    }
+
+    [hidden] {
+      display: none;
+    }
+    ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #50514e;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+li::marker {
+  color: #ff5424;
+}
+  </style>
+</head>
+
+<body>
+  <main>
+    <small>TRATON SE &emsp;/&emsp; SELECTED WORK</small>
+
+    <h1>Enterprise AI tools</h1>
+
+    <p>
+      How can employees trust AI-generated answers about corporate policies, and how can AI support complex transactional control processes without 
+      compromising accuracy, reliability or governance?
+    </p>
+
+    <h2>My contribution</h2>
+
+<ul>
+  <li>
+    Supported two enterprise AI initiatives: a corporate policy
+    assistant and a purchase-without-invoice control solution.
+  </li>
+
+  <li>
+    Translated business needs into use cases, product requirements
+    and acceptance criteria.
+  </li>
+
+  <li>
+    Independently designed a weighted evaluation framework to
+    benchmark seven LLMs across 50 structured test scenarios.
+  </li>
+
+  <li>
+    Investigated retrieval failures, hallucinations and inaccurate
+    citations to inform RAG optimisation priorities.
+  </li>
+
+  <li>
+    Supported AI governance, release readiness and user adoption.
+  </li>
+</ul>
+
+<h2>Outcome</h2>
+
+<p>
+  My weighted scorecard gave the team a consistent way to
+  compare answer accuracy, citations and follow-up responses.
+</p>
+
+    <h2>Outcome</h2>
+
+    <p>
+      My weighted scorecard gave the team a consistent way to
+      compare answer accuracy, citations and follow-up responses.
+    </p>
+
+    <a
+      class="case-study-link"
+      href="../policy.html"
+      target="_blank"
+      rel="noopener"
+    >
+      Read the full case study ↗
+    </a>
+  </main>
+</body>
+</html>
