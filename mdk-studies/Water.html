@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Resilience &amp; Decision Analytics · Mohammad Dawood Khan</title>
+<script src="../mdk-theme.js" data-view="case"></script>
+<link rel="stylesheet" href="../mdk-theme.css">
+<style>
+body{--bar-width:100%}
+body{margin:0 auto;width:min(90%,880px);font:16px/1.58 var(--font);letter-spacing:-.014em;background:var(--paper);color:var(--ink);padding-bottom:42px}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}
+button{border:none;background:none;padding:0}
+button:hover,a:hover{color:var(--accent-text)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+em{color:var(--orange);font-style:normal}
+#intro{max-width:680px;margin:26px auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--edge)}
+#intro img{width:100%;height:174px;display:block;object-fit:cover}
+.copy{padding:28px 34px}
+small,.eyebrow{display:block;color:var(--muted);font:620 11px/1.55 var(--font);text-transform:uppercase;letter-spacing:.105em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.7vw,34px);line-height:1.13;font-weight:635;letter-spacing:-.05em;margin:10px 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.045em;margin:10px 0 15px;font-weight:630;text-wrap:balance}
+h3,#intro h2{font-size:17px;font-weight:620;letter-spacing:-.025em;line-height:1.4;margin:16px 0 4px}
+p{color:var(--muted);max-width:77ch}
+p+p{margin-top:12px}
+.action{display:inline-flex;align-items:center;gap:14px;font-size:15px;margin-top:22px;text-decoration:none;font-weight:590}
+.action em{font-size:22px;line-height:1}
+#study:focus,#intro:focus{outline:none}
+#study{display:none}
+#study:target{display:block}
+#study:target~#intro{display:none}
+#study:target{scroll-margin-top:85px}
+.back{display:inline-block;font-size:14px;font-weight:550;margin:22px 0;text-decoration-color:var(--orange)}
+#study h1{font-size:clamp(36px,6.1vw,56px);letter-spacing:-.062em;line-height:1.04;max-width:19ch;margin:12px 0 18px}
+.lead{font-size:clamp(17px,2.4vw,20px);line-height:1.42;letter-spacing:-.025em;max-width:62ch}
+section{margin-top:32px;padding-top:30px;border-top:1px solid var(--edge)}
+aside{border-left:3px solid var(--orange);padding-left:18px;margin:24px 0}
+aside strong{display:block;margin-bottom:4px;line-height:1.4}
+details{border-bottom:1px solid var(--edge)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-weight:570;letter-spacing:-.024em;line-height:1.4;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px/1 var(--font);color:var(--orange)}
+details[open] summary:after{content:"−"}
+details p{font-size:15px;margin-bottom:18px}
+.criteria{margin:24px 0 10px}
+.criteria>details:first-child{border-top:1px solid var(--edge)}
+.criteria summary b{display:block;color:var(--muted);font-size:12px;letter-spacing:.055em;font-weight:590;margin-bottom:4px;text-transform:uppercase}
+.criteria summary{font-size:18px}
+.criteria strong{color:var(--ink);font-weight:600}
+.criteria p{padding:0 12px 0 0}
+.panel{padding:clamp(16px,3vw,26px);border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:22px 0}
+.panel h3{margin:0 0 12px}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;gap:12px}
+.terms div{border-top:2px solid var(--contour);padding-top:8px;font-size:14px;color:var(--muted)}
+.terms b{display:block;color:var(--ink);font-size:22px;font-weight:590;letter-spacing:-.04em}
+.caption{font-size:14px;line-height:1.45;color:var(--muted)}
+.math{font:550 15px/1.7 var(--font);font-variant-numeric:tabular-nums}
+.math strong{color:var(--accent-text)}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.choices button{padding:10px 15px;border:1px solid var(--edge);border-radius:99px;font-size:14px;font-weight:550}
+.choices button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.bar{margin:17px 0}
+.bar div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;font-size:15px;font-weight:535;line-height:1.3}
+.bar i{display:block;width:100%;margin-top:6px;border-radius:4px;background:var(--hover);overflow:hidden}
+.bar i:before{display:block;content:'';background:var(--ink);width:var(--value);height:10px;border-radius:4px}
+.bar:first-child i:before{background:var(--muted)}
+.bar.best i:before{background:var(--orange)}
+.bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#note{margin:20px 0 0;background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink)}
+#grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 0 12px}
+#grids h3{font-size:14px;min-height:40px;margin:8px 0}
+.matrix{display:grid;grid-template-columns:20px repeat(5,1fr);gap:3px;font:500 11px/1.4 var(--font);text-align:center;align-items:center;color:var(--muted)}
+.matrix span{padding-block:6px}
+.matrix .cell{background:var(--hover);border-radius:4px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.matrix .over{background:var(--orange);color:#171816;font-weight:640}
+details p.key{margin:12px 0 4px;font-size:12px}
+footer{border-top:1px solid var(--edge);margin-top:28px;padding-top:18px}
+@media(max-width:740px){body{font-size:15px}.copy{padding:22px}#intro{margin-top:18px}#intro img{height:clamp(115px,26vw,174px)}.terms{grid-template-columns:repeat(2,1fr)}.criteria summary{font-size:16px}#grids{grid-template-columns:1fr;gap:10px}#grids h3{min-height:0}.choices button{padding:10px 12px;font-size:13px}.matrix{font-size:12px}section{margin-top:24px;padding-top:24px}#study h1{font-size:clamp(33px,8.5vw,46px)}}
+@media(max-width:380px){.matrix{font-size:10px}.panel{padding:13px}.copy{padding:18px}#intro h1{font-size:25px}.terms div{font-size:12px}}
+</style></head>
+<body>
+<main id="study" tabindex="-1">
+<a class="back" href="#intro">← Project summary</a>
+<small>Schweinfurt, Germany &nbsp; / &nbsp; Master’s thesis &nbsp; / &nbsp; 2026</small>
+<h1>Which wells should stay open during a drought<em>?</em></h1>
+<p class="lead">Two well closures scored equally. The choice became clearer when I looked at which pollutants each one controlled.</p>
+<section><small>01 &nbsp; / &nbsp; The operating decision</small>
+<h2>How much protection can the existing wells provide?</h2>
+<p>In Schweinfurt, water from the River Main filters through the riverbank before reaching production wells. During drought, lower river flows can leave less water to dilute pollutants. A utility can change which wells it pumps from, but that also puts more pressure on the wells that stay open.</p>
+<p>I compared normal operation with two temporary measures. One closed the horizontal wells. The other closed the vertical wells closest to the river.</p>
+<aside><strong>My role in the Wasserresilienz research project</strong><p>I independently defined the case study, selected the methods, designed the indicators and built every calculation in Excel. I presented my proposals, findings and recommendations to Kompetenzzentrum Wasser Berlin (KWB), explaining my choices in weekly meetings at first and usually twice a month thereafter.</p></aside>
+<details><summary>How I built the Excel stress test</summary>
+<p>I combined five drought levels with five river pollutant concentrations for each compound. I calculated the raw-water concentration in the combined supply by weighting each well group’s concentration by its share of total pumping.</p>
+<p>For five compounds, I divided the modelled concentration by the health-based guidance value. A ratio above 1 flagged a case for review. That gave me 125 comparisons per operating configuration. I used the sixth compound as an early warning indicator because it lacked a compound-specific guidance value.</p>
+<p>Each combination is a stress test. I did not assign probabilities to the scenarios, so the counts do not estimate how often a problem would occur.</p></details>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Method selection</small>
+<h2>Why use multi-criteria decision analysis?</h2>
+<p>A concentration tells an operator how much of a pollutant reaches the wells. It cannot tell them how much extra work a closure creates or what happens if a remaining pump fails.</p>
+<p>I chose multi-criteria decision analysis (MCDA) to weigh those operational questions alongside the model results. It let me show which judgements came from measured or modelled evidence and which depended on assumptions about the wellfield.</p>
+<details><summary>Which alternatives did I consider?</summary>
+<p>I considered simulation-based optimisation, robust decision-making and probabilistic risk analysis. The site data available to me could not reliably support a calibrated transport model or estimates of how likely each scenario was. A transparent comparison was more useful for planning under those constraints.</p>
+<p>I drew on earlier work by Aydin and colleagues (2014) and Mukheibir and colleagues (2015). I independently chose the four criteria, defined the scoring rules and set the weights. I explained the rationale for each choice to my supervisors.</p></details>
+</section>
+<section><small>03 &nbsp; / &nbsp; Decision criteria</small>
+<h2>Four questions for the utility</h2>
+<p>I gave equal weight to water quality, feasibility and lasting protection. I also scored the extra risks of shifting production to fewer wells. Open a question to see how I judged each option.</p>
+<div class="criteria">
+<details open><summary><span><b>Effectiveness &nbsp; · &nbsp; 30%</b>How often does raw water stay within guidance?</span></summary>
+<p>I counted cases above the guidance value across the full stress test. Both closures kept <strong>90 of 125 cases within guidance (72%)</strong>. Each earned 2 out of 3 for moderate effectiveness. An operator could see how much exposure remained after switching wells.</p></details>
+<details><summary><span><b>Resources &nbsp; · &nbsp; 30%</b>Can the utility do this with the equipment it has?</span></summary>
+<p>Both measures use existing wells and require no major construction. I scored each <strong>3 out of 3 for low resource demand</strong>. Staff would still need to rebalance pumping and take more samples. Energy use could change, and I did not estimate exact costs.</p></details>
+<details><summary><span><b>Benefits &nbsp; · &nbsp; 30%</b>Does protection hold up as the drought worsens?</span></summary>
+<p>I looked specifically at severe conditions to see when the utility would need a backup plan. Several compounds still exceeded guidance under higher stress. I also checked 4-/5-methylbenzotriazole against precautionary screening triggers. Both options earned <strong>2 out of 3 for lasting benefit</strong>.</p></details>
+<details><summary><span><b>Unintended consequences &nbsp; · &nbsp; 10%</b>What happens if a remaining well fails?</span></summary>
+<p>Concentrating production in fewer wells increases reliance on each pump. I judged these risks manageable with water-level and pump monitoring, additional sampling and standby wells. Both options earned <strong>2 out of 3</strong>. The 10% weight reduces a score for added risk. It cannot rule out an unsafe option on its own.</p></details>
+</div>
+<details><summary>Why a 0–3 scale, and how did the scores add up?</summary>
+<p>I used four scoring levels because the available data supported broad distinctions. Higher scores indicate more favourable performance. The weights reflect the priorities I set for this thesis.</p>
+<div class="terms"><div>Effectiveness<b>2 × 30%</b></div><div>Resources<b>3 × 30%</b></div><div>Benefits<b>2 × 30%</b></div><div>Side effects<b>2 × 10%</b></div></div>
+<p class="math">0.60 + 0.90 + 0.60 + 0.20 = <strong>2.30 out of 3</strong></p>
+<p>The scores matched on every criterion. Changing the weights alone would leave the two options tied.</p></details>
+</section>
+<section><small>04 &nbsp; / &nbsp; Results</small>
+<h2>Both scored 2.3 out of 3. Which would you choose?</h2>
+<p>Each closure left 35 cases above guidance. Select <strong>4-FAA</strong> and then <strong>valsartan acid</strong> to see why I recommended checking the local pollutant profile before choosing a closure.</p>
+<div class="panel">
+<h3>Cases above guidance by pollutant</h3>
+<div id="choices" class="choices" role="group" aria-label="Choose a pollutant"></div>
+<div aria-live="polite"><div id="limit" class="caption"></div><div id="bars"></div><p id="note"></p></div>
+<details><summary>Inspect all 25 modelled combinations</summary>
+<p class="caption">Drought intensifies from D0 to D4. Columns show multiples of the starting river concentration. Orange cells exceed the guidance value. All concentrations are in µg/L.</p>
+<div id="grids"></div>
+<p class="key">I used the concentrations reported in the thesis tables for these comparisons. The grids display three decimal places. Counts use four.</p>
+</details></div>
+<p class="caption">The assessment covers raw water pumped from wells. It cannot establish the safety of treated drinking water at the tap.</p>
+</section>
+<section><small>05 &nbsp; / &nbsp; Recommendations to KWB</small>
+<h2>Let local monitoring guide the choice.</h2>
+<p>I recommended matching the closure to the pollutants driving risk at the site. Under severe stress, I recommended more frequent sampling and follow-up with upstream wastewater operators. I also identified standby pumping arrangements as a way to manage the added reliance on fewer wells.</p>
+<h3>What another utility could reuse</h3>
+<p>I designed the framework for other utilities and wellfields to adapt. Each site would need local pumping shares, pollutant data and operating constraints. The findings here apply to Schweinfurt.</p>
+<h3>What remains uncertain</h3>
+<p>I did not conduct a sensitivity analysis because site data were limited. I would test how changes in pumping shares and pollutant removal assumptions affect the results before applying the model at another site.</p>
+</section>
+<footer><p class="caption">Mohammad Dawood Khan · Technical University of Munich × Kompetenzzentrum Wasser Berlin · March 2026</p>
+<p class="caption">Master’s thesis, <i>Strategic Resilience of Urban Water Supplies: Integrating Micropollutant Stress-Testing and Multi-Criteria Decision Analysis</i>, pp. 24–29 and 53–71.</p>
+<a class="back" href="#intro">← Back to project summary</a></footer>
+</main>
+<article id="intro" tabindex="-1"><img src="../work/water.webp" alt="">
+<div class="copy">
+<small>Master’s thesis &nbsp; / &nbsp; TUM × Kompetenzzentrum Wasser Berlin</small>
+<h1>Water Resilience &amp; Decision Analytics<em>.</em></h1>
+<p>During a drought, which wells should a water utility temporarily close to protect raw-water quality?</p>
+<h2>My contribution</h2>
+<p>I built the model in Excel and designed the scoring criteria and weights. For each closure strategy, I tested 125 combinations of drought severity, river pollution and pollutant type at Schweinfurt’s wellfield.</p>
+<h2>Outcome</h2>
+<p>Both strategies scored 2.3 out of 3. I showed KWB why the choice depended on the pollutant and recommended using local monitoring to guide the decision.</p>
+<a class="action" href="#study">Read the full case study <em aria-hidden="true">→</em></a>
+</div></article>
+<script>
+const data=[{"name": "4-FAA", "guidance": 0.3, "values": [[0.0808, 0.1616, 0.3231, 0.4847, 0.6462, 0.088, 0.176, 0.3519, 0.5279, 0.7039, 0.0967, 0.1935, 0.3869, 0.5804, 0.7738, 0.1082, 0.2164, 0.4329, 0.6493, 0.8658, 0.1208, 0.2417, 0.4834, 0.725, 0.9667], [0.0358, 0.0716, 0.1432, 0.2148, 0.2864, 0.0393, 0.0786, 0.1573, 0.2359, 0.3146, 0.0436, 0.0872, 0.1743, 0.2615, 0.3486, 0.0492, 0.0983, 0.1966, 0.2949, 0.3932, 0.0553, 0.1107, 0.2213, 0.332, 0.4426], [0.045, 0.0899, 0.1799, 0.2698, 0.3598, 0.0487, 0.0973, 0.1947, 0.292, 0.3893, 0.0531, 0.1063, 0.2126, 0.3189, 0.4252, 0.0591, 0.1181, 0.2363, 0.3544, 0.4725, 0.0655, 0.131, 0.262, 0.3931, 0.5241]]}, {"name": "Valsartan acid", "guidance": 0.3, "values": [[0.1482, 0.2964, 0.5928, 0.8892, 1.1856, 0.1585, 0.317, 0.6341, 0.9511, 1.2681, 0.1711, 0.3422, 0.6845, 1.0267, 1.369, 0.188, 0.376, 0.752, 1.128, 1.504, 0.2061, 0.4122, 0.8245, 1.2367, 1.6489], [0.0852, 0.1705, 0.341, 0.5115, 0.682, 0.0908, 0.1817, 0.3634, 0.5451, 0.7267, 0.0977, 0.1954, 0.3908, 0.5862, 0.7816, 0.1069, 0.2139, 0.4277, 0.6416, 0.8555, 0.1168, 0.2336, 0.4672, 0.7008, 0.9344], [0.063, 0.1259, 0.2518, 0.3777, 0.5036, 0.0677, 0.1353, 0.2707, 0.406, 0.5414, 0.0734, 0.1468, 0.2937, 0.4405, 0.5874, 0.0811, 0.1621, 0.3243, 0.4864, 0.6485, 0.0893, 0.1786, 0.3573, 0.5359, 0.7146]]}, {"name": "Candesartan", "guidance": 0.3, "values": [[0.2469, 0.4938, 0.9875, 1.4813, 1.9751, 0.2549, 0.5099, 1.0197, 1.5296, 2.0394, 0.2657, 0.5313, 1.0626, 1.594, 2.1253, 0.2752, 0.5503, 1.1006, 1.6509, 2.2012, 0.2849, 0.5697, 1.1394, 1.7092, 2.2789], [0.1194, 0.2387, 0.4774, 0.7161, 0.9548, 0.1234, 0.2468, 0.4936, 0.7405, 0.9873, 0.1288, 0.2576, 0.5152, 0.7727, 1.0303, 0.1368, 0.2736, 0.5471, 0.8207, 1.0942, 0.145, 0.2899, 0.5799, 0.8698, 1.1597], [0.1275, 0.2551, 0.5101, 0.7652, 1.0203, 0.1315, 0.263, 0.5261, 0.7891, 1.0521, 0.1369, 0.2737, 0.5475, 0.8212, 1.095, 0.1384, 0.2767, 0.5535, 0.8302, 1.107, 0.1399, 0.2798, 0.5596, 0.8394, 1.1192]]}, {"name": "Benzotriazole", "guidance": 3, "values": [[0.3043, 0.6087, 1.2173, 1.826, 2.4346, 0.3171, 0.6343, 1.2686, 1.9029, 2.5372, 0.3336, 0.6671, 1.3343, 2.0014, 2.6685, 0.357, 0.7141, 1.4281, 2.1422, 2.8563, 0.3814, 0.7627, 1.5255, 2.2882, 3.051], [0.1544, 0.3087, 0.6175, 0.9262, 1.235, 0.1613, 0.3226, 0.6452, 0.9678, 1.2904, 0.1701, 0.3402, 0.6803, 1.0205, 1.3606, 0.1825, 0.365, 0.7301, 1.0951, 1.4601, 0.1955, 0.3909, 0.7818, 1.1728, 1.5637], [0.1679, 0.3359, 0.6717, 1.0076, 1.3434, 0.1747, 0.3494, 0.6989, 1.0483, 1.3977, 0.1835, 0.3669, 0.7338, 1.1007, 1.4676, 0.196, 0.3921, 0.7841, 1.1762, 1.5683, 0.2091, 0.4181, 0.8362, 1.2543, 1.6724]]}, {"name": "Carbamazepine", "guidance": 0.3, "values": [[0.0597, 0.1195, 0.2389, 0.3584, 0.4778, 0.0604, 0.1207, 0.2414, 0.3621, 0.4828, 0.0613, 0.1226, 0.2452, 0.3677, 0.4903, 0.0629, 0.1257, 0.2514, 0.3771, 0.5028, 0.0644, 0.1288, 0.2577, 0.3865, 0.5153], [0.0312, 0.0625, 0.1249, 0.1874, 0.2498, 0.0319, 0.0637, 0.1274, 0.1911, 0.2548, 0.0328, 0.0656, 0.1312, 0.1967, 0.2623, 0.0344, 0.0687, 0.1374, 0.2061, 0.2748, 0.0359, 0.0718, 0.1437, 0.2155, 0.2873], [0.0324, 0.0649, 0.1298, 0.1947, 0.2596, 0.0325, 0.0651, 0.1301, 0.1952, 0.2602, 0.0326, 0.0653, 0.1306, 0.1959, 0.2612, 0.0328, 0.0657, 0.1314, 0.1971, 0.2628, 0.033, 0.0661, 0.1322, 0.1982, 0.2643]]}];
+const $=id=>document.getElementById(id);
+window.addEventListener('hashchange',()=>{if(location.hash==='#study'||location.hash==='#intro') window.scrollTo(0,0)});
+const ops=['All wells operating','Close horizontal wells','Close vertical wells near the river'];
+const notes=[
+'Horizontal closure leaves three fewer cases above guidance than vertical closure. For 4-FAA, horizontal closure performs better.',
+'Vertical closure leaves three fewer cases above guidance than horizontal closure. The preferred option reverses for valsartan acid.',
+'Both closures leave 15 cases above guidance. Neither option resolves the risk under higher stress.',
+'Both closures bring the single case above guidance back within the screening value.',
+'Both closures bring all 25 cases within guidance for carbamazepine. Other pollutants could determine the choice.'
+];
+function draw(i){
+ const p=data[i],counts=p.values.map(row=>row.filter(v=>v>p.guidance).length);
+ [...$('choices').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ $('limit').textContent=p.name+' · '+p.guidance+' µg/L guidance value'+(i===0?' · 4-formylaminoantipyrine':'');
+ $('note').textContent=notes[i];
+ $('bars').innerHTML=ops.map((op,j)=>'<div class="bar '+(j&&counts[j]<counts[3-j]?'best':'')+'"><div>'+op+'<b>'+counts[j]+' / 25</b></div><i style="--value:'+counts[j]*4+'%"></i></div>').join('');
+ $('grids').innerHTML=ops.map((op,j)=>'<div><h3>'+op+'</h3><div class="matrix"><span></span>'+[1,2,4,6,8].map(x=>'<span>'+x+'×</span>').join('')+p.values[j].map((x,k)=>(k%5===0?'<span>D'+k/5+'</span>':'')+'<span class="cell '+(x>p.guidance?'over':'')+'" title="'+x.toFixed(4)+' µg/L">'+x.toFixed(3)+'</span>').join('')+'</div></div>').join('');
+}
+data.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>draw(i);$('choices').append(b)});draw(0);
+</script></body></html>

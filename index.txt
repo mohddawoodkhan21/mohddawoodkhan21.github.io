@@ -2,7 +2,7 @@
 2:I[8727,[],""]
 3:I[1451,[],""]
 5:"static/chunks/782-6be77bf1b4eae462.js"
-6:"static/chunks/app/page-f1ef81ef749b4206.js"
+6:"static/chunks/app/page-0b677addc574e7e0.js"
 7:I[2347,["782","$5","974","$6"],"SiteHeader"]
 8:I[2347,["782","$5","974","$6"],"LocalTime"]
 9:I[442,["782","$5","974","$6"],"Contact"]
