@@ -1,0 +1,16 @@
+/* Fill each column from top to bottom before moving to the right. */
+.gallery .project-track {
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  row-gap: clamp(20px, 2vw, 30px);
+}
+@media (min-width: 741px) {
+  .gallery .project-track { --count: 2; }
+  .gallery .project-art { aspect-ratio: 2.85; }
+}
+@media (max-width: 740px) {
+  /* Only the lower card shares its caption area with the arrows. */
+  .gallery .project-card:nth-child(odd) :is(.project-label, .project-category) {
+    padding-right: 0;
+  }
+}
