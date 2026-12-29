@@ -14,3 +14,85 @@
     padding-right: 0;
   }
 }
+
+/* Desktop shows all three pairs. Share the space left below the actual intro
+   and tab bar between rows, so longer captions remain visible. */
+@media (min-width: 961px) {
+  .site {
+    --header: clamp(48px, 7.4svh, 84px);
+    --hero-gap: clamp(12px, 3svh, 44px);
+    --tab-height: clamp(42px, 6.1svh, 60px);
+    --section-space: clamp(10px, 1.8svh, 24px);
+    --bottom-gap: clamp(10px, 2svh, 26px);
+    padding-bottom: var(--bottom-gap);
+  }
+  .site .location { margin-bottom: clamp(8px, 1.35svh, 18px); }
+  .intro h1 { font-size: clamp(42px, min(5.8vw, 8svh), 86px); }
+  .site .intro-text {
+    margin-top: clamp(8px, 1.45svh, 17px);
+    font-size: clamp(16px, 2.1svh, 20px);
+    line-height: 1.4;
+    max-width: 28em;
+  }
+  .site .intro-actions { margin-top: clamp(10px, 1.9svh, 22px); }
+  .intro .action[data-variant] { height: clamp(38px, 5.3svh, 46px); }
+  .intro .portrait { min-height: 0; }
+  .intro .portrait-crop { width: min(56%, 29svh, 305px); }
+  .intro :is(.survey, .topography) { max-width: 60svh; }
+
+  .site > main:has(.gallery) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: calc(100svh - var(--header) - var(--bottom-gap));
+  }
+  .sections .section-links { flex-shrink: 0; }
+  .sections [role=tabpanel]:has(.gallery), .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery .project-track {
+    --count: 3;
+    grid-template-rows: repeat(2, 1fr);
+    row-gap: clamp(12px, 2.1svh, 26px);
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .gallery .gallery-controls { display: none; }
+  .gallery .project-art {
+    flex: 1 0 56px;
+    min-height: 56px;
+    max-height: 200px;
+    aspect-ratio: auto;
+    border-radius: 11px;
+  }
+  .gallery .project-label {
+    font-size: clamp(15px, min(1.34vw, 2.12svh), 19px);
+    margin: clamp(6px, 1.1svh, 12px) 0 2px;
+  }
+  .gallery .project-category {
+    font-size: clamp(13px, 1.75svh, 15px);
+    line-height: 1.35;
+  }
+}
+
+/* On short laptop windows, put the text alongside each thumbnail. */
+@media (min-width: 961px) and (max-height: 650px) {
+  .site { --hero-gap: 13px; }
+  .gallery .project-card {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .gallery .project-art {
+    position: relative;
+    height: 100%;
+    grid-row: 1 / 3;
+  }
+  .gallery .project-art img { position: absolute; inset: 0; }
+  .gallery .project-label { align-self: end; margin: 0; }
+  .gallery .project-label svg { display: none; }
+  .gallery .project-category { align-self: start; margin-top: 4px; }
+}
