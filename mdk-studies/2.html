@@ -4,16 +4,154 @@
 <title>Enterprise AI tools · Mohammad Dawood Khan</title>
 <script src="../mdk-theme.js" data-view="summary"></script>
 <link rel="stylesheet" href="../mdk-theme.css">
+<style>
+#mdk-ai-delivery .trace svg{display:block;width:100%;height:100%;margin:0;max-width:none}
+.trace{border:1px solid var(--edge);border-radius:20px;margin-top:24px;padding:24px;background:var(--surface);isolation:isolate}
+.trace h2{font-size:clamp(20px,3vw,26px);font-weight:620;letter-spacing:-.043em;margin:8px 0 18px;line-height:1.2}
+.modes{display:flex;flex-wrap:wrap;gap:7px}
+.modes button{min-height:40px}
+.diagram{display:grid;grid-template-columns:32% 30% 38%;align-items:center;margin:20px 0;position:relative}
+.sources{display:grid;gap:14px}
+.document,.answer{background:var(--paper);border:1px solid var(--edge);border-radius:12px;padding:15px;position:relative}
+.document{color:var(--muted);font-size:14px;line-height:1.44;min-height:103px;padding-right:18px}
+.doclabel{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:610;line-height:1.25;margin-bottom:8px;letter-spacing:-.025em}
+.paper-icon{width:13px;height:16px;border:1.5px solid var(--orange);border-radius:3px;flex-shrink:0;position:relative}
+.paper-icon:after{content:'';position:absolute;inset:4px 2px auto;height:1.5px;background:var(--orange);box-shadow:0 3px var(--orange)}
+.ref{position:absolute;right:11px;top:13px;color:var(--accent-text);background:var(--soft);border-radius:5px;width:20px;height:20px;display:grid;place-items:center;line-height:1;font-size:12px}
+.engine{position:relative;height:100%;display:grid;place-items:center}
+.paths{position:absolute;inset:0;fill:none;overflow:visible}
+.paths path{vector-effect:non-scaling-stroke;stroke-width:1.55}
+.paths circle{fill:var(--orange)}
+.wire{stroke:var(--contour)}
+.signal{stroke:var(--orange);stroke-width:2px;stroke-dasharray:6 21;stroke-linecap:round}
+.trace:not([data-mode=linked]) .signal-two{display:none}
+.trace:not([data-mode=linked]) .second{background:transparent;border:1px dashed var(--contour)}
+.trace:not([data-mode=linked]) .second .doclabel{color:var(--muted)}
+.trace:not([data-mode=linked]) .second .ref{color:var(--muted);background:var(--hover)}
+.trace:not([data-mode=linked]) .second .paper-icon{filter:grayscale(1)}
+.core{width:clamp(68px,9vw,90px);aspect-ratio:1;position:relative}
+.engine>span{position:absolute;top:calc(50% + 50px);font-size:12px;font-weight:550;color:var(--muted)}
+.answer{padding:20px 18px}
+#reply{font-size:17px;font-weight:555;line-height:1.38;margin:9px 0 14px;letter-spacing:-.027em}
+#status{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:525;color:var(--accent-text);line-height:1.35}
+#status span{font-size:15px;border-radius:100%;width:21px;height:21px;display:grid;place-items:center;background:var(--soft);flex-shrink:0}
+.explain{padding:16px 0 0;border-top:1px solid var(--edge);color:var(--muted);font-size:15px;line-height:1.5}
+.explain strong{display:block;margin:0 0 4px;letter-spacing:-.021em}
+#mdk-ai-delivery .trace .narrow{display:none}
+@media(prefers-reduced-motion:no-preference){.trace .signal{animation:transmit 3.2s linear infinite}@keyframes transmit{to{stroke-dashoffset:-54}}}
+@media(min-width:761px) and (max-width:900px){.ref{display:none}.document{padding:13px}.diagram{grid-template-columns:34% 28% 38%}}
+@media(max-width:760px){
+ .trace{padding:16px;border-radius:16px}
+ .diagram{grid-template-columns:1fr;margin:16px 0}
+ .sources{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .document{padding:12px;font-size:13px}
+ .ref,.paper-icon{display:none}
+ .engine{height:108px}
+ #mdk-ai-delivery .trace .wide{display:none}
+ #mdk-ai-delivery .trace .narrow{display:block}
+ .core{width:66px}
+ .engine>span{left:calc(50% + 39px);top:calc(50% - 9px);font-size:11px}
+ .answer{padding:14px}
+ #reply{font-size:16px;margin:6px 0 9px}
+ .explain{font-size:14px}
+ .modes{gap:4px}
+ .mdk-reading .modes button{font-size:12px;padding:9px 10px}
+ .trace>small{font-size:10px;letter-spacing:.08em}
+}
+@media(max-width:395px){
+ .trace{margin-inline:-6px;padding:14px}
+ .mdk-reading .modes button{padding-inline:7px}
+ .document{padding:10px}
+}
+@media(max-width:353px){.mdk-reading .modes button{font-size:11px;padding-inline:5px}.document{font-size:12px}}
+</style>
 </head>
 <body><script>window.addEventListener('hashchange',()=>window.scrollTo(0,0))</script><aside id="study"><div id="mdk-ai-delivery" style="display:block;position:relative;width:100%;isolation:isolate">
 <main class="mdk-reading"><a href="#">← Project summary</a>
 <header><small>MOHAMMAD DAWOOD KHAN　/　TRATON SE</small>
 <h1>Enterprise AI tools<span>.</span></h1>
 <p>How do you know an AI assistant is giving employees the right guidance when two policies overlap?</p>
-<svg viewBox="0 0 360 94" width="100%" role="img" aria-label="Two policy sources feed a retrieval step and a cited answer">
-<g stroke="var(--contour)" fill="none"><path id="flow" d="M75 22 C114 22 103 47 140 47 H278 M75 73 C114 73 103 47 140 47"/></g><use href="#flow" stroke="var(--orange)" fill="none" stroke-dasharray="5 23"/>
-<g fill="var(--surface)" stroke="var(--contour)"><rect x="1" y="6" width="75" height="32" rx="8"/><rect x="1" y="57" width="75" height="32" rx="8"/><rect x="135" y="28" width="88" height="38" rx="9"/><rect x="267" y="28" width="92" height="38" rx="9"/></g><g fill="var(--ink)" font-size="12" text-anchor="middle"><text x="38" y="26">Policy A</text><text x="38" y="77">Policy B</text><text x="179" y="51">Retrieval</text><text x="313" y="51">Cited answer</text></g></svg>
 </header>
+<div class="trace" role="group" aria-labelledby="trace-question" data-mode="linked">
+  <small>Policy assistant &nbsp; / &nbsp; Fictional example</small>
+  <h2 id="trace-question">Does submitting a request count as approval?</h2>
+  <div class="modes" role="group" aria-label="Compare responses">
+    <button data-choice="before" aria-pressed="false">Before</button>
+    <button data-choice="linked" aria-pressed="true">Linked policies</button>
+    <button data-choice="fallback" aria-pressed="false">Safe fallback</button>
+  </div>
+  <div class="diagram">
+    <div class="sources">
+      <div class="document">
+        <div class="doclabel"><span class="paper-icon" aria-hidden="true"></span>Submission guide</div>
+        <span>A receipt confirms we received your request.</span>
+        <b class="ref">1</b>
+      </div>
+      <div class="document second">
+        <div class="doclabel"><span class="paper-icon" aria-hidden="true"></span>Approval policy §4</div>
+        <span id="policy-text">A separate decision notice confirms approval.</span>
+        <b class="ref" id="ref-two">2</b>
+      </div>
+    </div>
+    <div class="engine" aria-hidden="true">
+     <svg class="paths wide" viewBox="0 0 220 220" preserveAspectRatio="none">
+       <path class="wire" d="M0 52 C72 52 42 110 110 110 H220 M0 168 C72 168 42 110 110 110"/>
+       <path class="signal" d="M0 52 C72 52 42 110 110 110 H220"/>
+       <path class="signal signal-two" d="M0 168 C72 168 42 110 110 110"/>
+       <circle cx="3" cy="52" r="3"/><circle class="signal-two" cx="3" cy="168" r="3"/><circle cx="217" cy="110" r="3"/>
+     </svg>
+     <svg class="paths narrow" viewBox="0 0 320 108" preserveAspectRatio="none">
+       <path class="wire" d="M78 0 C78 55 160 4 160 54 V108 M242 0 C242 55 160 4 160 54"/>
+       <path class="signal" d="M78 0 C78 55 160 4 160 54 V108"/>
+       <path class="signal signal-two" d="M242 0 C242 55 160 4 160 54"/>
+       <circle cx="78" cy="3" r="3"/><circle class="signal-two" cx="242" cy="3" r="3"/><circle cx="160" cy="105" r="3"/>
+     </svg>
+     <div class="core">
+       <svg viewBox="0 0 90 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="45" cy="45" r="44" stroke="var(--edge)" fill="var(--paper)"/>
+        <circle cx="45" cy="45" r="39" stroke="var(--contour)" stroke-dasharray="1 4"/>
+        <circle cx="45" cy="45" r="32" fill="var(--ink)"/>
+        <g stroke="var(--paper)" stroke-width="1.6">
+          <path d="M27 51 45 60 63 51 M27 45 45 54 63 45"/>
+        </g>
+        <path d="M27 39 45 30 63 39 45 48Z" fill="var(--orange)"/>
+        <circle cx="45" cy="39" r="2" fill="var(--paper)"/>
+       </svg>
+     </div>
+     <span>Retrieval</span>
+    </div>
+    <div class="answer" aria-live="polite">
+      <small>AI response</small>
+      <div id="reply">“No. The receipt confirms submission. Check the decision notice for approval.”</div>
+      <div id="status"><span>✓</span> Supported by both sources</div>
+    </div>
+  </div>
+  <div class="explain" aria-live="polite">
+   <strong id="step-title">What I changed</strong>
+   <span id="step-copy">I added missing metadata and used flowcharts to map related policies. Here, that helps the assistant find the approval rule alongside the submission guide.</span>
+  </div>
+</div>
+<script>
+(()=>{
+const scenarios={
+ before:['“Yes, the receipt confirms approval.”','!','Unsupported claim','What I checked','I compared the answer with the cited passage. The guide only confirmed submission. The assistant had invented an approval rule.','The assistant missed this passage.'],
+ linked:['“No. The receipt confirms submission. Check the decision notice for approval.”','✓','Supported by both sources','What I changed','I added missing metadata and used flowcharts to map related policies. Here, that helps the assistant find the approval rule alongside the submission guide.','A separate decision notice confirms approval.'],
+ fallback:['“The guide says a receipt confirms submission. I can’t verify the approval rule from this guide.”','–','Approval left unconfirmed','What I tested','I checked that the assistant stopped where the evidence ended. Without the second passage, it should explain what it can verify and leave the approval decision open.','No supporting passage is available.']
+};
+const trace=document.querySelector('.trace'),buttons=trace.querySelectorAll('button'),id=s=>trace.querySelector('#'+s);
+buttons.forEach(b=>b.onclick=()=>{
+ const key=b.dataset.choice, selected=key==='linked';
+ trace.dataset.mode=key;
+ buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));
+ const [reply,mark,status,title,copy,policy]=scenarios[key];
+ id('reply').textContent=reply;
+ id('status').replaceChildren(Object.assign(document.createElement('span'),{textContent:mark}),document.createTextNode(' '+status));
+ id('step-title').textContent=title;id('step-copy').textContent=copy;
+ id('policy-text').textContent=policy;id('ref-two').textContent=selected?'2':'–';
+});
+})();
+</script>
+
 <section><small>PRODUCT DISCOVERY　/　MY ROLE</small><h3>Two products, two decisions</h3>
 <p>As a Digital Product Management Associate, I helped take two tools from concept to rollout. One helped employees interpret corporate policies. The other supported teams reviewing purchases without invoices.</p>
 <p>I evaluated proofs of concept, translated business needs into user stories and agreed on acceptance criteria with my supervisor. We used Azure AI Foundry for product development. I also used Microsoft Copilot Studio for separate agent work.</p>
@@ -24,11 +162,7 @@
 <section><small>01　/　ENTERPRISE AI · POLICY ASSISTANT</small>
 <h2>Hallucination detection &amp; mitigation</h2>
 <p>A policy answer can sound convincing and still invent a rule. I compared the answer with the passage the assistant retrieved and the guidance policy owners had validated. That helped me distinguish a missing source from an unsupported claim.</p>
-<dl><div><dt>Metadata enrichment</dt><dd>I added missing context to help identify the right policy for a question.</dd></div><div><dt>Document restructuring</dt><dd>I clarified ambiguous wording and reorganised poorly structured sections.</dd></div><div><dt>Knowledge mapping</dt><dd>I drew flowcharts showing where one policy referred to another.</dd></div><div><dt>Reference answer validation</dt><dd>I compared earlier responses with guidance from policy owners to establish what a correct answer should say.</dd></div><div><dt>Document chunking</dt><dd>We split long, heavily cross-referenced policies into smaller passages for retrieval.</dd></div><div><dt>Grounding</dt><dd>We instructed the assistant to base its answers on policy documents.</dd></div><div><dt>Citation validation</dt><dd>I checked that the cited policy number and source text supported each answer.</dd></div><div><dt>Version control</dt><dd>We prioritised current policy versions to reduce the risk of outdated guidance.</dd></div><div><dt>Conversational guardrails</dt><dd>We defined when the assistant should stop rather than guess if the documents lacked an answer.</dd></div></dl><figure><small>FICTIONAL EXAMPLE　/　COMPARE ANSWERS</small><h3>Does submitting a request count as approval?</h3>
-<input type="radio" name="trace" id="before" checked><label for="before">Before</label>
-<input type="radio" name="trace" id="after"><label for="after">After linking policies</label>
-<div class="before"><strong>Submission guide → Receipt</strong><p>The retrieved passage confirms only that the request was received.</p><strong>“Yes, the receipt confirms approval.”</strong><p>The assistant invented an approval rule. The citation is genuine, but it does not support the claim.</p></div>
-<div class="after"><strong>Submission guide → Approval policy §4</strong><p>A cross-reference and updated metadata help surface the passage requiring a separate decision.</p><strong>“No. The receipt confirms submission. Check the decision notice for approval.”</strong><p>The second passage supports that distinction. If it were missing, the assistant should say it cannot confirm the approval rule.</p></div></figure></section>
+<dl><div><dt>Metadata enrichment</dt><dd>I added missing context to help identify the right policy for a question.</dd></div><div><dt>Document restructuring</dt><dd>I clarified ambiguous wording and reorganised poorly structured sections.</dd></div><div><dt>Knowledge mapping</dt><dd>I drew flowcharts showing where one policy referred to another.</dd></div><div><dt>Reference answer validation</dt><dd>I compared earlier responses with guidance from policy owners to establish what a correct answer should say.</dd></div><div><dt>Document chunking</dt><dd>We split long, heavily cross-referenced policies into smaller passages for retrieval.</dd></div><div><dt>Grounding</dt><dd>We instructed the assistant to base its answers on policy documents.</dd></div><div><dt>Citation validation</dt><dd>I checked that the cited policy number and source text supported each answer.</dd></div><div><dt>Version control</dt><dd>We prioritised current policy versions to reduce the risk of outdated guidance.</dd></div><div><dt>Conversational guardrails</dt><dd>We defined when the assistant should stop rather than guess if the documents lacked an answer.</dd></div></dl></section>
 <section><small>02　/　MODEL EVALUATION</small><h3>How did I compare seven language models?</h3>
 <p>I designed 50 internal scenarios and built a weighted scorecard in Excel. I scored retrieval relevance, answer accuracy, citation quality and follow-up responses separately as percentages, then calculated a weighted average. The individual scores helped explain why an answer failed and informed the team’s model choice.</p>
 <details><summary>Try the weighted scorecard</summary><p>Illustrative scores and weights. Move the citation score to see how a weak citation can hide behind a high average.</p>
