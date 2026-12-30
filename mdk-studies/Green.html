@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Infrastructure Policy · Mohammad Dawood Khan</title>
+<script src="../mdk-theme.js" data-view="case"></script>
+<link rel="stylesheet" href="../mdk-theme.css">
+<style>
+body{--bar-width:100%}
+body{margin:0 auto;width:min(90%,880px);font:16px/1.58 var(--font);letter-spacing:-.014em;background:var(--paper);color:var(--ink);padding-bottom:42px}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}
+button{border:none;background:none;padding:0}
+button:hover,a:hover{color:var(--accent-text)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+em{color:var(--orange);font-style:normal}
+#intro{max-width:680px;margin:26px auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--edge)}
+#intro img{width:100%;height:174px;display:block;object-fit:cover}
+.copy{padding:28px 34px}
+small,.eyebrow{display:block;color:var(--muted);font:620 11px/1.55 var(--font);text-transform:uppercase;letter-spacing:.105em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.7vw,34px);line-height:1.13;font-weight:635;letter-spacing:-.05em;margin:10px 0 12px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.045em;margin:10px 0 15px;font-weight:630;text-wrap:balance}
+h3,#intro h2{font-size:17px;font-weight:620;letter-spacing:-.025em;line-height:1.4;margin:16px 0 4px}
+p{color:var(--muted);max-width:77ch}
+p+p{margin-top:12px}
+.action{display:inline-flex;align-items:center;gap:14px;font-size:15px;margin-top:22px;text-decoration:none;font-weight:590}
+.action em{font-size:22px;line-height:1}
+#study{display:none}
+#study:target{display:block}
+#study:target~#intro{display:none}
+#study:target{scroll-margin-top:85px}
+.back{display:inline-block;font-size:14px;font-weight:550;margin:22px 0;text-decoration-color:var(--orange)}
+#study h1{font-size:clamp(36px,6.1vw,56px);letter-spacing:-.062em;line-height:1.04;max-width:19ch;margin:12px 0 18px}
+.lead{font-size:clamp(17px,2.4vw,20px);line-height:1.42;letter-spacing:-.025em;max-width:62ch}
+section{margin-top:32px;padding-top:30px;border-top:1px solid var(--edge)}
+aside{border-left:3px solid var(--orange);padding-left:18px;margin:24px 0}
+aside strong{display:block;margin-bottom:4px;line-height:1.4}
+details{border-bottom:1px solid var(--edge)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-weight:570;letter-spacing:-.024em;line-height:1.4;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px/1 var(--font);color:var(--orange)}
+details[open] summary:after{content:"−"}
+details p{font-size:15px;margin-bottom:18px}
+.criteria{margin:24px 0 10px}
+.criteria>details:first-child{border-top:1px solid var(--edge)}
+.criteria summary b{display:block;color:var(--muted);font-size:12px;letter-spacing:.055em;font-weight:590;margin-bottom:4px;text-transform:uppercase}
+.criteria summary{font-size:18px}
+.criteria strong{color:var(--ink);font-weight:600}
+.criteria p{padding:0 12px 0 0}
+.panel{padding:clamp(16px,3vw,26px);border:1px solid var(--edge);border-radius:16px;background:var(--surface);margin:22px 0}
+.panel h3{margin:0 0 12px}
+
+
+
+.caption{font-size:14px;line-height:1.45;color:var(--muted)}
+
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.choices button{padding:10px 15px;border:1px solid var(--edge);border-radius:99px;font-size:14px;font-weight:550}
+.choices button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--edge);margin-top:28px;padding-top:18px}
+@media(max-width:740px){body{font-size:15px}.copy{padding:22px}#intro{margin-top:18px}#intro img{height:clamp(115px,26vw,174px)}.criteria summary{font-size:16px}.choices button{padding:10px 12px;font-size:13px}section{margin-top:24px;padding-top:24px}#study h1{font-size:clamp(33px,8.5vw,46px)}}
+@media(max-width:380px){.panel{padding:13px}.copy{padding:18px}#intro h1{font-size:25px}}
+#study:focus,#intro:focus{outline:none}
+#study h1{max-width:22ch;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;gap:12px}
+.stats div{border-top:1px solid var(--edge);padding-top:10px;font-size:14px;color:var(--muted)}
+.stats b{display:block;color:var(--ink);font-size:clamp(24px,4vw,36px);font-weight:620;letter-spacing:-.05em;line-height:1.24}
+.compare{margin:21px 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:0 0 16px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.mark{font:650 13px/1 var(--font);display:inline-grid;place-items:center;width:35px;height:29px;border-radius:7px}
+.key .mark{width:24px;height:22px;font-size:11px}
+.F{background:var(--ink);color:var(--paper)}
+.P{background:var(--soft);color:var(--accent-text);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent)}
+.N{background:var(--hover);color:var(--muted)}
+.head,.row{display:grid;grid-template-columns:2fr repeat(3,1fr);width:100%;align-items:center;justify-items:center;gap:6px}
+.head{font-size:14px;font-weight:600;line-height:1.25;color:var(--muted);text-align:center;padding:0 0 12px}
+.head span:first-child,.topic{justify-self:start;text-align:left}
+.row{border-top:1px solid var(--edge);padding:10px 0;font-weight:555;line-height:1.3}
+.topic{display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.topic:before{content:'+';font:500 19px/1 var(--font);color:var(--orange)}
+[aria-expanded=true] .topic:before{content:'−'}
+.reason{background:var(--surface);padding:16px 18px;border:1px solid var(--edge);border-radius:12px;margin:2px 0 16px}
+.reason p{font-size:15px;line-height:1.52}
+.reason strong{color:var(--ink);font-weight:600}
+#matrix{border-bottom:1px solid var(--edge)}
+#result{color:var(--muted);font-size:14px;margin:12px 0 16px}
+#result b{color:var(--ink)}
+#breakdown{height:7px;margin-top:16px;display:flex;gap:3px;border-radius:8px;overflow:hidden}
+#breakdown span:nth-child(1){background:var(--ink)}
+#breakdown span:nth-child(2){background:var(--orange)}
+#breakdown span:nth-child(3){background:var(--edge)}
+.case{margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--edge)}
+.case h3{margin:0 0 7px}
+.chosen{color:var(--accent-text)}
+@media(max-width:620px){
+ .stats{grid-template-columns:1fr 1fr}.stats div{font-size:13px}
+ .head,.row{grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:4px}
+ .row{font-size:14px;min-height:50px}.head{font-size:12px}.topic{gap:5px}
+ .reason{padding:14px}.reason p{font-size:14px}.key{gap:6px 12px;font-size:12px}
+ .choices{margin:16px 0}
+}
+@media(max-width:380px){.head{font-size:11px}.row{font-size:13px}.topic{gap:3px}.mark{width:31px}}
+
+</style></head>
+<body>
+<main id="study" tabindex="-1">
+<a class="back" href="#intro">← Project summary</a>
+<small>Technical University of Munich &nbsp; / &nbsp; Study project &nbsp; / &nbsp; June 2025</small>
+<h1>What does a green roof have to deliver<em>?</em></h1>
+<p class="lead">Toronto’s green roof bylaw specified that plants should cover at least 80% of the vegetated roof within three years. A roof planted with just one species could meet that target. How much could the rule tell a planner about biodiversity?</p>
+<div class="stats"><div><b>3</b>Cities</div><div><b>12</b>Policy documents</div><div><b>8</b>Evaluation themes</div><div><b>48</b>Comparisons</div></div>
+<section><small>01 &nbsp; / &nbsp; The planning decision</small>
+<h2>Which benefits can a planner verify?</h2>
+<p>I chose this topic because research on green roofs and urban forests often examines cooling, runoff and air quality separately. City planners have to weigh those benefits together with structural limits, maintenance costs and access. I wanted to know how much of that evidence made its way into the rules planners use.</p>
+<aside><strong>What I developed</strong><p>I independently designed a three-level rating system to compare policies across Singapore, Toronto and San Francisco. I built two comparison matrices in Excel, one for green roofs and one for urban forests, and applied the same eight criteria to both.</p></aside>
+<details><summary>How I selected the research and cities</summary>
+<p>I screened 150 publications from Scopus, ScienceDirect and Google Scholar. I reviewed titles and abstracts, then checked full texts for relevant quantitative evidence. I managed my references in EndNote and organised the literature in Excel around climate mitigation, additional benefits and trade-offs.</p>
+<p>I chose three cities with established greening programmes, different climates and distinct planning pressures. Toronto and San Francisco face pressure on drainage systems during heavy rain. Singapore also faces intense competition for land.</p></details>
+<details><summary>Why document type matters</summary>
+<p>I reviewed nine documents on green roofs, including three binding policies, two incentive documents and four technical manuals or guidelines. I also reviewed three binding documents on urban forests.</p>
+<p>A bylaw may require a particular design, a grant can make installation more affordable and a manual can advise on planting. I checked the role of each document before judging how specifically it addressed a theme.</p></details>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Evaluation method</small>
+<h2>From policy language to a rating</h2>
+<p>I started with the policy itself. For each theme, I checked what the policy required and whether it gave a reviewer a measurable target or design standard. When the wording was clear enough, I could assign a rating directly.</p>
+<p>In most cases, I needed more detail. I looked up the supporting technical guidance and checked whether it explained a requirement or offered voluntary advice. That distinction affected the rating.</p>
+<div class="panel">
+<small>Worked example &nbsp; / &nbsp; Toronto green roofs</small>
+<div class="case"><h3>Stormwater management <span class="chosen">· Fully addressed</span></h3>
+<p>Toronto’s bylaw specified an ASTM test for selecting a drainage layer that captures and retains water. A reviewer could check the design against that standard directly.</p></div>
+<div class="case"><h3>Biodiversity <span class="chosen">· Partially addressed</span></h3>
+<p>The 80% target measured how much of the roof plants covered. It left the number and mix of species open. I rated biodiversity as partially addressed because a coverage check alone could not establish species diversity.</p></div>
+</div>
+<details><summary>How did technical guidance affect a rating?</summary>
+<p>In San Francisco, I found detailed habitat advice in the Living Roof Manual. It described how varied soil depths, log piles and ponds could support insects and birds. The ordinance did not require those features. I recorded the guidance as evidence that the city considered biodiversity and rated the theme as partially addressed.</p></details>
+<details><summary>How to interpret the ratings</summary>
+<p><strong>Fully addressed (F)</strong> means the theme had explicit support through a measurable target, technical specification, regulatory provision or other concrete requirement.</p>
+<p><strong>Partially addressed (P)</strong> means the documents recognised the theme but left important details open. <strong>Not addressed (N)</strong> records a gap in the policy coding. A supporting publication may still describe a general benefit.</p>
+<p>These qualitative ratings describe the depth of coverage in the documents I reviewed. They do not measure enforcement, environmental performance or the overall quality of a city’s policies.</p></details>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Interactive comparison</small>
+<h2>Where did the policies go furthest?</h2>
+<p>Switch between green roofs and urban forests. Open a row to see the reasoning behind the ratings for that theme.</p>
+<div class="compare">
+<div class="choices" role="group" aria-label="Policy area"><button id="roof" aria-pressed="true">Green roofs</button><button id="forest" aria-pressed="false">Urban forests</button></div>
+<div class="key"><span><b class="mark F">F</b>Fully addressed</span><span><b class="mark P">P</b>Partially addressed</span><span><b class="mark N">N</b>Not addressed</span></div>
+<div class="head"><span>Theme</span><span>Singapore</span><span>Toronto</span><span>San Francisco</span></div>
+<div id="matrix"></div>
+<div id="breakdown" aria-hidden="true"></div>
+<div id="result" aria-live="polite"></div>
+<p class="caption">Each rating represents one theme in one city for the selected policy area. The comparison reproduces Tables 6 and 7 from my June 2025 report.</p>
+</div>
+<aside><strong>What stood out across the 48 comparisons</strong><p>Only 9 received a full rating. Toronto had the most fully addressed themes for green roofs, and San Francisco had the most for urban forests. All six biodiversity ratings were partial. No city received a full rating for heat mitigation, air quality or energy efficiency in either area.</p></aside>
+</section>
+<section><small>04 &nbsp; / &nbsp; Recommendations</small>
+<h2>What would I change in the next policy review?</h2>
+<p>I presented my findings and recommendations to my supervisors at TUM. Three questions shaped my proposals for future policy reviews.</p>
+<div class="criteria">
+<details open><summary><span><b>01 &nbsp; / &nbsp; Environmental performance</b>Does the measure match the goal?</span></summary>
+<p>For a habitat objective, I proposed specifying native species diversity alongside vegetation cover. One example in the study was five native species per 100 m². This was an illustrative proposal, and a city would need to adapt the target to local ecology.</p></details>
+<details><summary><span><b>02 &nbsp; / &nbsp; Maintenance</b>Who pays after the installation grant ends?</span></summary>
+<p>Upfront incentives can help a project get built. I recommended identifying a continuing source of maintenance funding, such as a dedicated account supported by permit fees, so that planting and drainage systems can keep working over time.</p></details>
+<details><summary><span><b>03 &nbsp; / &nbsp; Access</b>Who can use the space?</span></summary>
+<p>Singapore’s sky terrace guidance gave a concrete example by specifying access for building occupants. I recommended adding measurable equity criteria to funding and approval decisions so that cities can examine who receives the benefits across neighbourhoods.</p></details>
+</div>
+<h3>Limits of the study</h3>
+<p>I assessed published documents as part of a 2025 study. I did not interview officials, inspect completed projects or audit compliance. The distinction between partial and full coverage required judgement. A follow-up study could compare these ratings with monitoring and maintenance records.</p>
+</section>
+<footer><p class="caption">Mohammad Dawood Khan · TUM School of Engineering and Design · June 2025</p>
+<p class="caption"><i>Accounting for Benefits and Trade-Offs: Evaluating Policy Depth in Green Roof and Urban Forest Policies</i>. Methods in section 2, comparisons in Tables 6 and 7, recommendations in section 8. This is a historical policy review.</p>
+<a class="back" href="#intro">← Project summary</a></footer>
+</main>
+<article id="intro" tabindex="-1"><img src="../work/roofs.webp" alt="">
+<div class="copy">
+<small>Technical University of Munich &nbsp; / &nbsp; Policy research</small>
+<h1>Green Infrastructure Policy<em>.</em></h1>
+<p>Can a roof meet a city’s greening target and still do little for biodiversity?</p>
+<h2>My contribution</h2>
+<p>I screened 150 publications and developed a three-level rating system. In Excel, I compared 12 green roof and urban forest documents across eight themes in Singapore, Toronto and San Francisco.</p>
+<h2>Outcome</h2>
+<p>All six biodiversity ratings were partial. I presented my findings to my TUM supervisors and recommended adding measurable species diversity targets alongside vegetation cover requirements.</p>
+<a class="action" href="#study">Read the full case study <em aria-hidden="true">→</em></a>
+</div></article>
+<script>
+const data=[["PPN", "PFF", "NNN", "PNN", "PPP", "FNN", "PFP", "PFN"], ["NNP", "NPF", "NNP", "NNN", "PPP", "PNP", "FPF", "PPF"]];
+const $=id=>document.getElementById(id);
+window.addEventListener('hashchange',()=>{if(location.hash==='#study'||location.hash==='#intro') window.scrollTo(0,0)});
+const topics=['Urban heat','Stormwater','Air quality','Energy efficiency','Biodiversity','Social impact','Structural constraints','Economics'];
+const cities=['Singapore','Toronto','San Francisco'];
+const labels={F:'Fully addressed',P:'Partially addressed',N:'Not addressed'};
+const evidence=[
+[
+'Singapore and Toronto recognised the cooling potential of green roofs. Neither received a full rating because the reviewed provisions lacked a specific cooling target. San Francisco received N in the green roof comparison.',
+'Toronto referenced a drainage test. San Francisco linked qualifying developments to stormwater controls. Singapore specified planting depths and drainage arrangements, while leaving the amount of water to retain open.',
+'The study recorded N for all three cities. Some supporting materials described cleaner air as a potential benefit, but the reviewed policies lacked a pollutant capture requirement.',
+'Singapore’s incentive material discussed possible energy savings. I found no corresponding performance target. Toronto and San Francisco received N in the study’s policy comparison.',
+'Toronto measured plant cover, Singapore provided planting guidance and San Francisco described habitat features in its manual. All three stopped short of specifying a measurable species mix.',
+'Singapore’s guidance specified access to sky terraces for building occupants. This concrete access provision earned a full rating. It did not establish how benefits were distributed citywide.',
+'Toronto referenced load assessment standards. Singapore and San Francisco discussed structural checks in supporting guidance, with less detail in the binding provisions.',
+'Toronto combined an installation incentive with clear funding terms. Singapore also supported installation, while longer-term maintenance costs remained a concern. San Francisco’s reviewed roof materials lacked a comparable funding model.'
+],[
+'San Francisco’s ordinance recognised the value of trees for local microclimates. The study found no measurable cooling target and recorded no corresponding provision for Singapore or Toronto.',
+'San Francisco linked plantings to engineered stormwater features. Toronto considered flood control in removal decisions. Singapore’s reviewed tree legislation focused on protection and planning.',
+'San Francisco named air pollution reduction among the benefits of trees, without specifying a removal target. The study recorded N for Singapore and Toronto.',
+'None of the three urban forest documents received credit for energy efficiency. This leaves an open question about how planners could evaluate the effect of shade on building energy use.',
+'Singapore protected habitat, Toronto regulated tree removal and replacement, and San Francisco encouraged climate-appropriate planting. The study found no clear diversity performance target across the three approaches.',
+'Singapore recognised recreational access and San Francisco recognised community benefits. The review found no measurable equity target in either case. Toronto received N.',
+'Singapore specified tree protection zones. San Francisco specified clear sidewalk space. Toronto addressed hazards and pruning, with fewer explicit design requirements in the reviewed bylaw.',
+'San Francisco identified continuing funding mechanisms, including fees and a dedicated tree fund. The review found more limited financial provisions in the Singapore and Toronto documents.'
+]];
+let current=0,expanded=4;
+function render(){
+ const ratings=data[current];
+ $('roof').setAttribute('aria-pressed',String(!current));
+ $('forest').setAttribute('aria-pressed',String(!!current));
+ $('matrix').replaceChildren();
+ ratings.forEach((codes,i)=>{
+  const button=document.createElement('button'),detail=document.createElement('div');
+  button.className='row';detail.id='reason'+i;detail.className='reason';
+  button.setAttribute('aria-controls',detail.id);
+  button.setAttribute('aria-label',topics[i]+'. '+[...codes].map((c,k)=>cities[k]+' '+labels[c]).join(', '));
+  button.innerHTML='<span class="topic">'+topics[i]+'</span>'+[...codes].map(c=>'<span class="mark '+c+'">'+c+'</span>').join('');
+  detail.innerHTML='<p>'+evidence[current][i]+'</p>';
+  button.onclick=()=>{expanded=expanded===i?-1:i;openRow()};
+  $('matrix').append(button,detail)
+ });
+ openRow();
+ const counts=['F','P','N'].map(c=>ratings.join('').split(c).length-1);
+ $('breakdown').innerHTML=counts.map(n=>'<span style="flex:'+n+'"></span>').join('');
+ $('result').innerHTML='<b>'+(current?'Urban forests':'Green roofs')+'</b> · '+counts[0]+' full · '+counts[1]+' partial · '+counts[2]+' not addressed';
+}
+function openRow(){
+ document.querySelectorAll('.row').forEach((el,i)=>{
+  el.setAttribute('aria-expanded',String(i===expanded));
+  el.nextElementSibling.hidden=i!==expanded;
+ });
+}
+$('roof').onclick=()=>{current=0;render()};
+$('forest').onclick=()=>{current=1;render()};
+render();
+</script></body></html>
