@@ -96,3 +96,36 @@
   .gallery .project-label svg { display: none; }
   .gallery .project-category { align-self: start; margin-top: 4px; }
 }
+
+/* Product carbon footprints shares one gallery slot and two study links. */
+.epd-links h3 { margin-bottom: 10px; }
+.epd-link {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 3px;
+  border-top: 1px solid var(--edge);
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.epd-link:last-child { border-bottom: 1px solid var(--edge); }
+.epd-link > svg:first-child { width: 100%; }
+.epd-link > svg:last-child { color: var(--orange); }
+.epd-link strong { font-size: 16px; font-weight: 610; letter-spacing: -.025em; }
+.epd-link span span, .epd-status {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+.epd-link:is(:hover, :focus-visible) strong { color: var(--accent-text); }
+.epd-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+.epd-status { font-size: 13px; margin-top: 14px; line-height: 1.5; }
+@media (max-width: 520px) {
+  .epd-link { grid-template-columns: 30px minmax(0, 1fr) 18px; gap: 10px; padding: 12px 0; }
+  .epd-link span span { font-size: 13px; }
+  .epd-link strong { font-size: 15px; }
+}
